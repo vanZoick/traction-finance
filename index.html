@@ -120,7 +120,7 @@ input,select{font:inherit;color:inherit}
 .who span{font-size:11.5px;color:var(--sidebar-dim)}
 
 .main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
-.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:18;background:var(--bg);
+.topbar{position:sticky;top:0;z-index:18;background:var(--bg);
   padding:16px 22px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
 .hello{flex:1 1 180px;min-width:0}
 .hello b{font-family:var(--fd);font-size:19px;font-weight:600;display:block;line-height:1.2}
@@ -651,6 +651,17 @@ svg.ch text{font-family:var(--fb);font-size:10.5px;fill:var(--muted)}
   .topbar.enxuta .lin1 .pfbar{margin-left:0}
 }
 
+/* Recorte do iPhone (relogio e ilha): a barra fica colada no topo e cresce
+   por dentro, assim cobre a faixa do relogio e nunca empurra o conteudo. */
+body{margin:0}   /* sem a margem padrao do navegador: a barra vai de ponta a ponta */
+.topbar{padding-top:calc(16px + env(safe-area-inset-top,0px))}
+@media (max-width:860px){
+  .topbar{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .topbar.enxuta{padding-top:calc(7px + env(safe-area-inset-top,0px))}
+  /* na faixa compacta, mes e ano cabem inteiros: a paleta sai (volta ao subir) */
+  .topbar.enxuta .corW{display:none}
+  .topbar.enxuta .ctrl select{padding-left:8px;padding-right:4px}
+}
 /* ======================= Movimento =======================
    Tudo aqui vive dentro de prefers-reduced-motion: quem pede menos movimento
    no sistema recebe a mesma tela, parada. */
@@ -885,6 +896,12 @@ svg.ch text{font-family:var(--fb);font-size:10.5px;fill:var(--muted)}
     display:flex;flex-direction:column}
   /* centraliza a pergunta sem cortar o topo quando o conteudo passa da tela */
   .cadc > .passo{margin-block:auto;width:100%}
+}
+/* telas cheias (login, cadastro, perfis) tambem descem do recorte do iPhone */
+.cadw{padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
+@media (max-width:560px){
+  .cadw{padding:0}
+  .cadc{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 

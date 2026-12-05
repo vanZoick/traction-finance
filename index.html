@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Seu dinheiro em uma tela só: entradas, saídas, cartões, dívidas, reserva e quanto dá para gastar hoje.">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#022E28">
+<meta name="theme-color" content="#0B0908">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icone-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="./icone-180.png">
@@ -15,57 +15,59 @@
 <title>Traction Finance (beta.v1)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Manrope:wght@300;400;500;600;700;800&family=Urbanist:wght@500;600;700&display=swap">
 <style>
 /* Layout: barra lateral navy fixa + grade de cartões claros; no celular vira navegação inferior. */
 :root{
-  --sidebar:#FFFFFF; --sidebar-2:#F1F3F3; --sidebar-ink:#062F28; --sidebar-dim:#7C8C87; --sidebar-line:#E6E9EA;
-  --bg:#ECEDEF; --surface:#FFFFFF; --surface-2:#F5F6F7; --surface-3:#E3E6E7;
-  --past-a:#E7F7DA; --past-b:#DCF2EC; --past-c:#EAF0D9; --past-ink:#062F28;
-  --ink:#062F28; --ink-2:#3B5A52; --muted:#7C8C87;
-  --line:#E6E9EA; --line-2:#D5DADB;
-  --lima:#9FE870; --lima-2:#CFF3B4; --lima-ink:#062F28;
-  --r:22px; --r2:16px;
-  --brand:#0B4A3C; --brand-soft:#E7F7DA; --brand-lift:#116352; --brand-deep:#062F28;
-  --verde:#2F8F43; --verde-bg:#E8F6DF;
-  --vermelho:#CE4B40; --vermelho-bg:#FCEBE7;
-  --azul:#2B6CD4; --azul-bg:#E7EFFC;
-  --ambar:#8A6A12; --ambar-mark:#D3A82A; --ambar-bg:#F9F2DE;
-  --shadow:0 1px 2px rgba(6,47,40,.035), 0 8px 24px rgba(6,47,40,.05);
+  --sidebar:#FFFFFF; --sidebar-2:#F6F0EB; --sidebar-ink:#1C1512; --sidebar-dim:#7A6C65; --sidebar-line:#EDE5DF;
+  --bg:#F3EEE9; --surface:#FFFFFF; --surface-2:#F8F4F0; --surface-3:#EDE6E0;
+  --past-a:#E6F4EC; --past-b:#FCEBE5; --past-c:#FBF0DE; --past-ink:#1C1512;
+  --ink:#1C1512; --ink-2:#4E423C; --muted:#7A6C65;
+  --line:#ECE4DE; --line-2:#DDD2CA;
+  --lima:#FF6A2B; --lima-2:#FFD9C7; --lima-ink:#2A1206;
+  --r:24px; --r2:16px;
+  --brand:#C04414; --brand-soft:#FDEDE5; --brand-lift:#DD5A22; --brand-deep:#93330D;
+  --verde:#178553; --verde-bg:#E4F4EB;
+  --vermelho:#CF3B30; --vermelho-bg:#FCE9E6;
+  --azul:#2A66CC; --azul-bg:#E8F0FC;
+  --ambar:#8E600A; --ambar-mark:#E0A21F; --ambar-bg:#FBF0DB;
+  --shadow:0 1px 2px rgba(40,20,10,.04), 0 14px 34px rgba(40,20,10,.07);
   --on-brand:#FFFFFF;
-  --toast-bg:#062F28; --toast-ink:#FFFFFF;
+  --toast-bg:#1C1512; --toast-ink:#FFF7F2;
   --fc:'Cormorant Garamond',Georgia,'Times New Roman',serif;
   --fh:'Urbanist','Segoe UI',Helvetica,Arial,sans-serif;
-  --fd:'Urbanist','Segoe UI',Helvetica,Arial,sans-serif;
-  --fb:'Plus Jakarta Sans','Segoe UI',Helvetica,Arial,sans-serif;
-  --fn:'Space Grotesk','Plus Jakarta Sans',Helvetica,Arial,sans-serif;
+  --fd:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;
+  --fb:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;
+  --fn:'Manrope','Segoe UI',Helvetica,Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-  --sidebar:#0C1A16; --sidebar-2:#162B25; --sidebar-ink:#E6F2EC; --sidebar-dim:#84A096; --sidebar-line:#1E3A32;
-  --bg:#0A1512; --surface:#0F1F1B; --surface-2:#162B25; --surface-3:#1E3A32;
-  --past-a:#14301F; --past-b:#13302A; --past-c:#1D3320; --past-ink:#E6F2EC;
-  --ink:#E6F2EC; --ink-2:#A9C4BA; --muted:#84A096;
-  --line:#1E3A32; --line-2:#2B4F44;
-  --lima:#9FE870; --lima-2:#2A5733; --lima-ink:#062F28;
-  --brand:#9FE870; --brand-soft:#15301D; --brand-lift:#B8F08F; --brand-deep:#7CCB4E;
-  --verde:#3FC08C; --verde-bg:#0B3828; --vermelho:#F08078; --vermelho-bg:#3B1B19;
-  --azul:#4DA6FF; --azul-bg:#0C2B4E; --ambar:#E9BA5C; --ambar-mark:#E9BA5C; --ambar-bg:#37290E;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.45);
-  --toast-bg:#1E3A32; --toast-ink:#E6F2EC;
+  --sidebar:#141110; --sidebar-2:#221D1B; --sidebar-ink:#F6F0EC; --sidebar-dim:#9A8C85; --sidebar-line:#2A2421;
+  --bg:#0B0908; --surface:#171312; --surface-2:#211C1A; --surface-3:#2C2523;
+  --past-a:#12231A; --past-b:#2C1715; --past-c:#2B2112; --past-ink:#F6F0EC;
+  --ink:#F6F0EC; --ink-2:#CBBDB5; --muted:#958780;
+  --line:#2A2320; --line-2:#3A302C;
+  --lima:#FF6A2B; --lima-2:#4A2113; --lima-ink:#1F0D05;
+  --brand:#FF7A3D; --brand-soft:#2B1810; --brand-lift:#FF955F; --brand-deep:#E85A1E;
+  --verde:#3FD58F; --verde-bg:#10291D; --vermelho:#FF7A70; --vermelho-bg:#311614;
+  --azul:#64B0FF; --azul-bg:#0F2338; --ambar:#FFC15C; --ambar-mark:#FFB547; --ambar-bg:#33260F;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.45);
+  --on-brand:#1F0D05;
+  --toast-bg:#2A2320; --toast-ink:#F6F0EC;
   color-scheme:dark;
 }}
 :root[data-theme="dark"]{
-  --sidebar:#0C1A16; --sidebar-2:#162B25; --sidebar-ink:#E6F2EC; --sidebar-dim:#84A096; --sidebar-line:#1E3A32;
-  --bg:#0A1512; --surface:#0F1F1B; --surface-2:#162B25; --surface-3:#1E3A32;
-  --past-a:#14301F; --past-b:#13302A; --past-c:#1D3320; --past-ink:#E6F2EC;
-  --ink:#E6F2EC; --ink-2:#A9C4BA; --muted:#84A096;
-  --line:#1E3A32; --line-2:#2B4F44;
-  --lima:#9FE870; --lima-2:#2A5733; --lima-ink:#062F28;
-  --brand:#9FE870; --brand-soft:#15301D; --brand-lift:#B8F08F; --brand-deep:#7CCB4E;
-  --verde:#3FC08C; --verde-bg:#0B3828; --vermelho:#F08078; --vermelho-bg:#3B1B19;
-  --azul:#4DA6FF; --azul-bg:#0C2B4E; --ambar:#E9BA5C; --ambar-mark:#E9BA5C; --ambar-bg:#37290E;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 28px rgba(0,0,0,.45);
-  --toast-bg:#1E3A32; --toast-ink:#E6F2EC;
+  --sidebar:#141110; --sidebar-2:#221D1B; --sidebar-ink:#F6F0EC; --sidebar-dim:#9A8C85; --sidebar-line:#2A2421;
+  --bg:#0B0908; --surface:#171312; --surface-2:#211C1A; --surface-3:#2C2523;
+  --past-a:#12231A; --past-b:#2C1715; --past-c:#2B2112; --past-ink:#F6F0EC;
+  --ink:#F6F0EC; --ink-2:#CBBDB5; --muted:#958780;
+  --line:#2A2320; --line-2:#3A302C;
+  --lima:#FF6A2B; --lima-2:#4A2113; --lima-ink:#1F0D05;
+  --brand:#FF7A3D; --brand-soft:#2B1810; --brand-lift:#FF955F; --brand-deep:#E85A1E;
+  --verde:#3FD58F; --verde-bg:#10291D; --vermelho:#FF7A70; --vermelho-bg:#311614;
+  --azul:#64B0FF; --azul-bg:#0F2338; --ambar:#FFC15C; --ambar-mark:#FFB547; --ambar-bg:#33260F;
+  --shadow:0 1px 2px rgba(0,0,0,.5), 0 18px 44px rgba(0,0,0,.45);
+  --on-brand:#1F0D05;
+  --toast-bg:#2A2320; --toast-ink:#F6F0EC;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -908,105 +910,170 @@ body{margin:0}   /* sem a margem padrao do navegador: a barra vai de ponta a pon
   .cadc{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
 }
 
-/* ======================= Vidro (liquid glass) =======================
-   Fundo vivo em degradê + superfícies translúcidas com borda de luz.
-   Cartões: só translúcidos (o fundo já é um borrão, não precisa de blur e
-   o celular agradece). Barras, menus e folhas: vidro de verdade, com blur,
-   porque o conteúdo passa por baixo deles. */
+/* ======================= Brasa =======================
+   VOZ: app de banco premium, noturno e quente (Avenor / NMB).
+   IDEIA: um painel de vidro escuro com uma brasa acesa no canto: o laranja
+     é a única cor de destaque; verde, vermelho e azul só dizem entrada,
+     saída e reserva.
+   SUPERFÍCIES: cartões de vidro fosco; barras, menus e folhas com blur de
+     verdade (o conteúdo passa por baixo); o saldo é um cartão escuro com o
+     brilho laranja, nos dois temas.
+   TIPO: Manrope em tudo, números grandes com centavos apagados; a
+     assinatura TRACTION Finance continua a mesma.
+   LAYOUT: o mesmo esqueleto (lateral + grade no computador, pílula
+     flutuante no celular). */
 :root{
-  --blur:22px;
-  --glass:color-mix(in srgb,var(--surface) 64%,transparent);
-  --glass-bar:color-mix(in srgb,var(--surface) 56%,transparent);
-  --glass-nav:color-mix(in srgb,var(--surface) 52%,transparent);
-  --glass-menu:color-mix(in srgb,var(--surface) 84%,transparent);
-  --glass-ctl:color-mix(in srgb,var(--surface) 72%,transparent);
-  --glass-line:rgba(255,255,255,.72);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);
+  --blur:24px;
+  --glass:color-mix(in srgb,var(--surface) 80%,transparent);
+  --glass-bar:color-mix(in srgb,var(--surface) 66%,transparent);
+  --glass-nav:color-mix(in srgb,var(--surface) 64%,transparent);
+  --glass-menu:color-mix(in srgb,var(--surface) 97%,transparent);
+  --glass-ctl:color-mix(in srgb,var(--surface) 82%,transparent);
+  --glass-line:rgba(255,255,255,.85);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.95);
   --nav-ink:var(--ink-2);
+  --brasa:color-mix(in srgb,var(--lima) 70%,transparent);
   --aurora:
-    radial-gradient(58% 46% at 6% 0%,color-mix(in srgb,var(--lima) 58%,transparent),transparent 72%),
-    radial-gradient(46% 42% at 100% 14%,color-mix(in srgb,var(--brand-lift) 26%,transparent),transparent 72%),
-    radial-gradient(64% 52% at 88% 100%,color-mix(in srgb,var(--brand) 20%,transparent),transparent 72%),
-    radial-gradient(42% 40% at 0% 82%,color-mix(in srgb,var(--lima) 34%,transparent),transparent 72%);
+    radial-gradient(52% 44% at 100% 0%,color-mix(in srgb,var(--lima) 26%,transparent),transparent 72%),
+    radial-gradient(46% 40% at 0% 100%,color-mix(in srgb,var(--lima) 14%,transparent),transparent 72%);
+  /* o cartão do saldo é escuro nos dois temas */
+  --hero-bg:#17110F; --hero-ink:#FFF5EF; --hero-dim:rgba(255,245,239,.6);
 }
 @media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
-  --glass:color-mix(in srgb,var(--surface) 62%,transparent);
-  --glass-bar:color-mix(in srgb,var(--surface) 58%,transparent);
-  --glass-nav:color-mix(in srgb,var(--surface) 60%,transparent);
-  --glass-line:rgba(255,255,255,.09);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.11),inset 0 -1px 0 rgba(255,255,255,.03);
-  --nav-ink:color-mix(in srgb,var(--ink) 66%,transparent);
+  --glass:color-mix(in srgb,var(--surface) 74%,transparent);
+  --glass-bar:color-mix(in srgb,var(--bg) 62%,transparent);
+  --glass-nav:color-mix(in srgb,var(--surface-2) 70%,transparent);
+  --glass-menu:color-mix(in srgb,var(--surface) 95%,transparent);
+  --glass-ctl:color-mix(in srgb,var(--surface-2) 80%,transparent);
+  --glass-line:rgba(255,255,255,.075);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.07);
+  --nav-ink:color-mix(in srgb,var(--ink) 62%,transparent);
   --aurora:
-    radial-gradient(58% 46% at 6% 0%,color-mix(in srgb,var(--lima) 17%,transparent),transparent 72%),
-    radial-gradient(46% 42% at 100% 14%,color-mix(in srgb,var(--brand-deep) 16%,transparent),transparent 72%),
-    radial-gradient(64% 52% at 88% 100%,rgba(16,120,96,.24),transparent 72%),
-    radial-gradient(42% 40% at 0% 82%,color-mix(in srgb,var(--lima) 10%,transparent),transparent 72%);
+    radial-gradient(55% 46% at 100% 0%,color-mix(in srgb,var(--lima) 30%,transparent),transparent 72%),
+    radial-gradient(48% 42% at 0% 100%,color-mix(in srgb,var(--lima) 13%,transparent),transparent 72%),
+    radial-gradient(36% 30% at 38% 22%,color-mix(in srgb,var(--lima) 5%,transparent),transparent 72%);
 }}
 :root[data-theme="dark"]{
-  --glass:color-mix(in srgb,var(--surface) 62%,transparent);
-  --glass-bar:color-mix(in srgb,var(--surface) 58%,transparent);
-  --glass-nav:color-mix(in srgb,var(--surface) 60%,transparent);
-  --glass-line:rgba(255,255,255,.09);
-  --glass-hi:inset 0 1px 0 rgba(255,255,255,.11),inset 0 -1px 0 rgba(255,255,255,.03);
-  --nav-ink:color-mix(in srgb,var(--ink) 66%,transparent);
+  --glass:color-mix(in srgb,var(--surface) 74%,transparent);
+  --glass-bar:color-mix(in srgb,var(--bg) 62%,transparent);
+  --glass-nav:color-mix(in srgb,var(--surface-2) 70%,transparent);
+  --glass-menu:color-mix(in srgb,var(--surface) 95%,transparent);
+  --glass-ctl:color-mix(in srgb,var(--surface-2) 80%,transparent);
+  --glass-line:rgba(255,255,255,.075);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.07);
+  --nav-ink:color-mix(in srgb,var(--ink) 62%,transparent);
   --aurora:
-    radial-gradient(58% 46% at 6% 0%,color-mix(in srgb,var(--lima) 17%,transparent),transparent 72%),
-    radial-gradient(46% 42% at 100% 14%,color-mix(in srgb,var(--brand-deep) 16%,transparent),transparent 72%),
-    radial-gradient(64% 52% at 88% 100%,rgba(16,120,96,.24),transparent 72%),
-    radial-gradient(42% 40% at 0% 82%,color-mix(in srgb,var(--lima) 10%,transparent),transparent 72%);
+    radial-gradient(55% 46% at 100% 0%,color-mix(in srgb,var(--lima) 30%,transparent),transparent 72%),
+    radial-gradient(48% 42% at 0% 100%,color-mix(in srgb,var(--lima) 13%,transparent),transparent 72%),
+    radial-gradient(36% 30% at 38% 22%,color-mix(in srgb,var(--lima) 5%,transparent),transparent 72%);
 }
-/* sem color-mix (navegador antigo) ou com "reduzir transparência": tudo sólido */
 @supports not (color:color-mix(in srgb,red,red)){
   :root{--glass:var(--surface);--glass-bar:var(--surface);--glass-nav:var(--surface);--glass-menu:var(--surface);
-    --glass-ctl:var(--surface);--glass-line:var(--line);--aurora:linear-gradient(var(--bg),var(--bg))}
+    --glass-ctl:var(--surface);--glass-line:var(--line);--brasa:var(--lima);--aurora:linear-gradient(var(--bg),var(--bg))}
 }
 @media (prefers-reduced-transparency:reduce){
   :root:root{--glass:var(--surface);--glass-bar:var(--surface);--glass-nav:var(--surface);--glass-menu:var(--surface);
     --glass-ctl:var(--surface);--blur:0px}
 }
 
-/* o fundo vivo: fica atrás de tudo e deriva devagar */
-body{background:var(--bg)}
+/* ---- base ---- */
+body{background:var(--bg);font-family:var(--fb);font-size:14.5px;letter-spacing:-.005em}
 body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:var(--aurora)}
-@keyframes aurora{ from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(3%,-2.5%,0) scale(1.07)} }
+@keyframes aurora{ from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(-3%,2.5%,0) scale(1.06)} }
+h1,h2,h3,.nm{font-family:var(--fd)}
+.nm,.v,.num,.fat,.vl{font-variant-numeric:tabular-nums}
 
-/* controles do topo e do menu viram lentes pequenas */
-.ctrl .arw,.ctrl select,.ctrl .hoje,.perfilB,.pfbar .perfilB,.pfbar .corB,.seg3{
-  background:var(--glass-ctl);border-color:var(--glass-line);box-shadow:var(--glass-hi)}
-.navb[aria-current="page"]{background:var(--glass-ctl);box-shadow:var(--glass-hi),0 6px 16px -10px rgba(3,20,16,.35)}
-.navb:hover{background:color-mix(in srgb,var(--surface) 45%,transparent)}
+/* ---- lateral (computador): painel de vidro solto da borda ---- */
+.side{z-index:25}   /* acima do conteúdo: o menu de cor e o de perfil abrem por cima dele */
+.side .logo .dsc{color:var(--brand)}
+.navgrp{letter-spacing:.2px;text-transform:none;font-size:12px;font-weight:700;color:var(--sidebar-dim);padding:16px 12px 6px}
+.navb{border-radius:14px;opacity:.8;font-weight:600}
+.navb:hover{background:color-mix(in srgb,var(--surface-2) 70%,transparent);opacity:1}
+.navb[aria-current="page"]{background:color-mix(in srgb,var(--lima) 14%,transparent);color:var(--ink);opacity:1;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lima) 26%,transparent)}
+.navb[aria-current="page"] svg{color:var(--brand)}
 .sidefoot{border-top-color:var(--glass-line)}
-.perfilM,.corM{border-color:var(--glass-line);box-shadow:var(--glass-hi),0 18px 44px -12px rgba(3,20,16,.4)}
-.sheet{border-top:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 -14px 44px rgba(0,0,0,.28)}
-.sheetbg{background:rgba(3,14,11,.34);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.toast{background:color-mix(in srgb,var(--toast-bg) 80%,transparent);
+
+/* ---- topo ---- */
+.hello b{font-weight:700;letter-spacing:-.4px}
+.ctrl .arw,.ctrl select,.ctrl .hoje,.perfilB,.pfbar .perfilB,.pfbar .corB,.seg3,.ctrl #olho{
+  background:var(--glass-ctl);border-color:var(--glass-line);box-shadow:var(--glass-hi);border-radius:14px}
+.ctrl select{font-family:var(--fd);font-weight:700}
+.ctrl .arw,.ctrl .hoje{color:var(--brand)}
+.pfbar .perfilB,.pfbar .corB{border-radius:999px}
+
+/* ---- cartões ---- */
+.card{border-radius:24px}
+.card > h2{font-family:var(--fd);font-size:15px;font-weight:700;letter-spacing:-.2px;text-transform:none;color:var(--ink);margin-bottom:4px}
+.card > h2 em{color:var(--muted);font-weight:600;font-size:12.5px}
+.card .sub{color:var(--muted)}
+.perfilM,.corM{border-color:var(--glass-line);border-radius:20px;box-shadow:var(--glass-hi),0 24px 60px -16px rgba(0,0,0,.5)}
+.sheet{border-top:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 -14px 44px rgba(0,0,0,.35)}
+.sheetbg{background:rgba(8,5,4,.45);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.toast{background:color-mix(in srgb,var(--toast-bg) 84%,transparent);border-radius:16px;
   -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.28)}
-.cadc{background:var(--glass-menu);border:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 24px 60px -20px rgba(3,20,16,.35);
-  -webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 14px 36px rgba(0,0,0,.35)}
+.cadc{background:var(--glass-menu);border:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 30px 70px -24px rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(160%);backdrop-filter:blur(var(--blur)) saturate(160%)}
+.cadc .logo .dsc{color:var(--brand)}
+.note{border-radius:16px;border-color:color-mix(in srgb,var(--lima) 22%,transparent);background:color-mix(in srgb,var(--lima) 9%,var(--glass))}
 
-/* cartão de saldo: o lima ganha brilho de vidro por cima */
-.saldoC{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.22),
-  0 22px 44px -22px color-mix(in srgb,var(--lima) 85%,transparent),var(--shadow)}
-.saldoC::after{content:"";position:absolute;left:0;right:0;top:0;height:52%;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0))}
-.pz.br{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.78);
-  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px -8px rgba(6,47,40,.3)}
-.pz.es{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px -8px rgba(6,47,40,.45)}
-.saldoC .eyeTop{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-/* atalhos redondos: lentes de vidro com um toque da cor da marca */
-.heroB .qa button i{background:color-mix(in srgb,var(--lima) 34%,rgba(255,255,255,.35));
-  border:1px solid rgba(255,255,255,.6);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 18px -10px color-mix(in srgb,var(--lima) 90%,transparent)}
+/* ---- o saldo: cartão escuro com a brasa acesa no canto ---- */
+.saldoC{background:var(--hero-bg);color:var(--hero-ink);border:1px solid rgba(255,140,90,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 26px 60px -28px var(--brasa),var(--shadow)}
+.saldoC::before{background:
+  radial-gradient(85% 120% at 100% 0%,color-mix(in srgb,var(--lima) 62%,transparent),transparent 58%),
+  radial-gradient(60% 80% at 0% 100%,color-mix(in srgb,var(--lima) 16%,transparent),transparent 70%)}
+.saldoC::after{content:"";position:absolute;left:0;right:0;top:0;height:46%;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
+.saldoC .swl{opacity:.22;mix-blend-mode:screen}
+.saldoC .lbl{color:var(--hero-dim);letter-spacing:.1px;text-transform:none;font-family:var(--fd);font-size:13px;font-weight:600}
+.saldoC .num{color:var(--hero-ink);font-family:var(--fn);font-weight:600;letter-spacing:-.045em}
+.saldoC .num s{opacity:.5}
+.saldoC .sub2{color:var(--hero-dim);opacity:1}
+.saldoC .sub2 b{color:var(--hero-ink)}
+.saldoC .eyeTop{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--hero-ink);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.saldoC .eyeTop:hover{background:rgba(255,255,255,.16)}
+/* Entrada e Saída: vidro com borda acesa / brasa cheia */
+.pz{border-radius:999px;font-family:var(--fd);font-weight:700;letter-spacing:-.1px}
+.pz.br{background:rgba(255,255,255,.07);color:var(--hero-ink);
+  box-shadow:inset 0 0 0 1px rgba(255,170,130,.38),inset 0 1px 0 rgba(255,255,255,.14),0 0 22px -8px var(--brasa);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pz.br:hover{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,170,130,.6),0 0 26px -6px var(--brasa)}
+.pz.es{background:var(--lima);color:var(--lima-ink);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 10px 26px -10px var(--brasa)}
+.pz.es:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px -8px var(--brasa)}
 
-/* a gota: a lente que marca a aba ativa e desliza entre os ícones */
+/* atalhos redondos: botões de vidro com borda fina acesa (Avenor) */
+.heroB .qa button{color:var(--ink-2);font-weight:600}
+.heroB .qa button i{width:54px;height:54px;color:var(--brand);
+  background:color-mix(in srgb,var(--surface-2) 72%,transparent);border:0;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lima) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.12),
+    0 0 20px -8px var(--brasa)}
+.heroB .qa button:hover i{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lima) 70%,transparent),0 0 24px -6px var(--brasa)}
+
+/* insight do mês: brasa bem fraca no fundo, em vez do verde antigo */
+.insc{background:color-mix(in srgb,var(--lima) 9%,var(--glass));border:1px solid color-mix(in srgb,var(--lima) 20%,transparent);
+  box-shadow:var(--glass-hi)}
+.insc .ic{background:color-mix(in srgb,var(--lima) 18%,transparent);color:var(--brand)}
+.insc .acs{border-top-color:var(--glass-line)}
+.insc .acs button+button{border-left-color:var(--glass-line);color:var(--ink-2)}
+.insc .acs button:hover{background:color-mix(in srgb,var(--lima) 10%,transparent)}
+.insc .fechar:hover{background:color-mix(in srgb,var(--surface-2) 80%,transparent)}
+
+/* rótulos em frase, como nas referências (sem caixa alta espaçada) */
+.kpi .k,.insc .lb2,.vdbig .k{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
+
+/* faixas e barras de progresso puxam para a brasa */
+[data-cresce]{border-radius:999px}
+
+/* ---- navegação do celular: pílula de vidro com a gota em brasa ---- */
 .botnav .gota{position:absolute;left:0;top:7px;width:48px;height:48px;border-radius:999px;z-index:0;pointer-events:none;
   background:var(--lima);translate:var(--gx,0px) 0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -3px 8px rgba(0,0,0,.08),
-    0 8px 18px -6px color-mix(in srgb,var(--lima) 80%,transparent)}
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 8px rgba(0,0,0,.12),0 8px 22px -6px var(--brasa)}
 @keyframes gotaEstica{ 0%{scale:1 1} 35%{scale:1.5 .84} 68%{scale:.94 1.05} 100%{scale:1 1} }
+.botnav{box-shadow:var(--glass-hi),0 18px 44px -12px rgba(0,0,0,.55)}
 
 /* odômetro do saldo: cada dígito é uma coluna de 0 a 9 que rola */
 .saldoC .num .oc{display:inline-block;height:1.08em;line-height:1.08em;vertical-align:bottom}
@@ -1014,17 +1081,19 @@ body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none
 .saldoC .num .odc{display:block;transform:translateY(calc(var(--d) * -1.08em))}
 .saldoC .num.rola .odc{transform:translateY(calc(var(--n) * -1.08em))}
 
+/* seletor de cor: amostras redondas com anel na escolhida */
+.corM .swc i{box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.corM .swc[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--brand)}
+
 @media (prefers-reduced-motion:no-preference){
-  body::before{animation:aurora 38s ease-in-out infinite alternate}
+  body::before{animation:aurora 40s ease-in-out infinite alternate}
   .botnav .gota{transition:translate .56s cubic-bezier(.34,1.38,.5,1)}
   .botnav .gota.vai{animation:gotaEstica .56s ease}
   .saldoC .num.rola .odc{transition:transform 1s cubic-bezier(.2,.85,.25,1.04);transition-delay:calc(var(--w) * 38ms + var(--t0,0ms))}
-  /* toque com mola: o botão afunda um pouco e volta quicando */
   button,.pz{transition:transform .34s cubic-bezier(.34,1.56,.64,1),background-color .2s,box-shadow .2s,color .2s,opacity .16s}
   button:active:not(:disabled),.pz:active{transform:scale(.955)}
   .botnav button:active:not(:disabled){transform:scale(.9)}
 }
-/* aparelho modesto (Android com pouca memória): sem deriva no fundo e blur mais leve */
 .leve{--blur:10px}
 .leve body::before{animation:none}
 
@@ -2064,8 +2133,8 @@ function chColunas(sr){
 /* Cores das categorias. Precisam ser distinguíveis uma da outra — um degradê de
    um tom só embaralha as fatias vizinhas. O conjunto começa no verde da marca e
    na lima e abre para tons de mesma força, para a rosca parecer uma família. */
-var CORESCAT=['#0B4A3C','#9FE870','#2E8B8B','#D3A82A','#CE4B40','#5B7FB0',
-              '#8E6BB8','#5FA85A','#E08A50','#2F6E8F','#B5C44A','#9C5A74'];
+var CORESCAT=['#FF6A2B','#FFB078','#E8A317','#3FB5A3','#E0566B','#7C8DB5',
+              '#A57BC7','#C9A27E','#5FA85A','#2F7EA8','#D97A3A','#9C5A74'];
 function rampa(n){
   var out=[],i;
   for(i=0;i<n;i++) out.push(CORESCAT[i%CORESCAT.length]);
@@ -3189,7 +3258,22 @@ var FYNIX={
   'past-a':'#14301F', 'past-b':'#13302A', 'past-c':'#1D3320', 'past-ink':'#E6F2EC'
  }
 };
+var BRASA={
+ light:{bg:'#F3EEE9',surface:'#FFFFFF','surface-2':'#F8F4F0','surface-3':'#EDE6E0',
+  ink:'#1C1512','ink-2':'#4E423C',muted:'#7A6C65',line:'#ECE4DE','line-2':'#DDD2CA',
+  sidebar:'#FFFFFF','sidebar-2':'#F6F0EB','sidebar-line':'#EDE5DF','sidebar-ink':'#1C1512','sidebar-dim':'#7A6C65',
+  brand:'#C04414','brand-soft':'#FDEDE5','brand-lift':'#DD5A22','brand-deep':'#93330D','on-brand':'#FFFFFF',
+  lima:'#FF6A2B','lima-2':'#FFD9C7','lima-ink':'#2A1206',
+  'past-a':'#E6F4EC','past-b':'#FCEBE5','past-c':'#FBF0DE','past-ink':'#1C1512'},
+ dark:{bg:'#0B0908',surface:'#171312','surface-2':'#211C1A','surface-3':'#2C2523',
+  ink:'#F6F0EC','ink-2':'#CBBDB5',muted:'#958780',line:'#2A2320','line-2':'#3A302C',
+  sidebar:'#141110','sidebar-2':'#221D1B','sidebar-line':'#2A2421','sidebar-ink':'#F6F0EC','sidebar-dim':'#9A8C85',
+  brand:'#FF7A3D','brand-soft':'#2B1810','brand-lift':'#FF955F','brand-deep':'#E85A1E','on-brand':'#1F0D05',
+  lima:'#FF6A2B','lima-2':'#4A2113','lima-ink':'#1F0D05',
+  'past-a':'#12231A','past-b':'#2C1715','past-c':'#2B2112','past-ink':'#F6F0EC'}
+};
 var PAL=[
+ {id:'brasa',nome:'Brasa',h:18,s:100,extra:BRASA},
  {id:'lima',nome:'Lima',h:95,s:72,extra:FYNIX},
  {id:'traction',nome:'Traction',h:35,s:9,extra:TRC},
  {id:'azul',nome:'Azul',h:209,s:100},
@@ -3205,8 +3289,8 @@ var TKS=['brand','brand-soft','brand-lift','brand-deep','on-brand','sidebar','si
   'lima','lima-2','lima-ink','past-a','past-b','past-c','past-ink'];
 /* chave nova: o desenho mudou de cara, entao todo mundo comeca pelo padrao novo
    e quem quiser voltar ao azul escolhe de novo no seletor. */
-var PALETA='lima', CORX='#9FE870';
-try{ PALETA=localStorage.getItem('pf-cor2')||'lima'; CORX=localStorage.getItem('pf-corx')||CORX }catch(e){}
+var PALETA='brasa', CORX='#FF6A2B';
+try{ PALETA=localStorage.getItem('pf-cor3')||'brasa'; CORX=localStorage.getItem('pf-corx')||CORX }catch(e){}
 function palAtiva(){
   if(PALETA==='custom'){ var z=hexToHS(CORX); return {id:'custom',nome:'Minha cor',h:z.h,s:z.s,l:z.l} }
   return PAL.filter(function(x){return x.id===PALETA})[0]||PAL[0];
@@ -3328,11 +3412,11 @@ document.addEventListener('click',function(e){
 corM.addEventListener('click',function(e){
   var sw=e.target.closest('[data-pal]'); if(!sw)return;
   e.stopPropagation();   /* repintar troca o botão: sem isto o clique chega ao document e fecha o menu */
-  PALETA=sw.dataset.pal; try{localStorage.setItem('pf-cor2',PALETA)}catch(e2){}
+  PALETA=sw.dataset.pal; try{localStorage.setItem('pf-cor3',PALETA)}catch(e2){}
   pintaPaleta(); pintaCores(); toast('Paleta '+palAtiva().nome); });
 corM.addEventListener('input',function(e){ if(e.target.id!=='corX')return;
   CORX=e.target.value; PALETA='custom';
-  try{localStorage.setItem('pf-corx',CORX);localStorage.setItem('pf-cor2','custom')}catch(e2){}
+  try{localStorage.setItem('pf-corx',CORX);localStorage.setItem('pf-cor3','custom')}catch(e2){}
   pintaPaleta(); });
 corM.addEventListener('change',function(e){ if(e.target.id==='corX')pintaCores() });
 if(window.matchMedia){ var mq=window.matchMedia('(prefers-color-scheme:dark)');

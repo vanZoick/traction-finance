@@ -79,9 +79,10 @@ input,select{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 .app{display:flex;min-height:100%}
-.side{width:238px;flex:0 0 238px;background:var(--sidebar);color:var(--sidebar-ink);display:flex;flex-direction:column;
-  border-right:1px solid var(--sidebar-line);
-  position:sticky;top:0;height:100vh;padding:18px 12px calc(14px + env(safe-area-inset-bottom,0px))}
+.side{width:238px;flex:0 0 238px;background:var(--glass-bar);color:var(--sidebar-ink);display:flex;flex-direction:column;
+  border:1px solid var(--glass-line);border-radius:26px;margin:12px 0 12px 12px;box-shadow:var(--glass-hi),var(--shadow);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);
+  position:sticky;top:12px;height:calc(100vh - 24px);padding:18px 12px calc(14px + env(safe-area-inset-bottom,0px))}
 /* Assinatura Traction Finance — construção Contraste, igual a traction-contraste-hub/club:
    TRACTION em Hanken Grotesk 600 caixa alta sobre o descritor em Cormorant Garamond itálico 500. */
 .logo{display:block;padding:14px 16px 26px}   /* área de proteção: 1/4 da altura da assinatura */
@@ -120,8 +121,9 @@ input,select{font:inherit;color:inherit}
 .who span{font-size:11.5px;color:var(--sidebar-dim)}
 
 .main{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
-.topbar{position:sticky;top:0;z-index:18;background:var(--bg);
-  padding:16px 22px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.topbar{position:sticky;top:0;z-index:18;background:var(--glass-bar);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);
+  padding:16px 22px 12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--glass-line)}
 .hello{flex:1 1 180px;min-width:0}
 .hello b{font-family:var(--fd);font-size:19px;font-weight:600;display:block;line-height:1.2}
 .hello span{font-size:12.5px;color:var(--muted)}
@@ -142,7 +144,7 @@ input,select{font:inherit;color:inherit}
 .perfilB .nn2{font-size:12.5px;font-weight:700;max-width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .perfilB .nn2 small{display:none}
 .perfilB .cv{font-size:10px;color:var(--muted)}
-.perfilM{position:absolute;right:0;top:44px;z-index:40;background:var(--surface);border:1px solid var(--line-2);border-radius:13px;
+.perfilM{position:absolute;right:0;top:44px;z-index:40;background:var(--glass-menu);-webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);border:1px solid var(--line-2);border-radius:13px;
   box-shadow:0 10px 32px rgba(10,42,94,.18);padding:7px;min-width:236px}
 .perfilM[hidden]{display:none}
 
@@ -166,7 +168,7 @@ input,select{font:inherit;color:inherit}
 .grid.eq > .card > .wrapcard{flex:1 1 auto;display:flex;flex-direction:column}
 .c3{grid-column:span 3} .c4{grid-column:span 4} .c5{grid-column:span 5}
 .c6{grid-column:span 6} .c7{grid-column:span 7} .c8{grid-column:span 8} .c12{grid-column:span 12}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px;min-width:0}
+.card{background:var(--glass);border:1px solid var(--glass-line);border-radius:var(--r);box-shadow:var(--glass-hi),var(--shadow);padding:20px;min-width:0}
 .card > h2{margin:0 0 3px;font-size:10.5px;font-weight:800;letter-spacing:1.9px;text-transform:uppercase;color:var(--muted);
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .card > h2 em{font-style:normal;color:var(--brand);font-weight:700;letter-spacing:.4px;text-transform:none;font-size:12px;white-space:nowrap}
@@ -323,7 +325,7 @@ input,select{font:inherit;color:inherit}
 .corW{position:relative;flex:0 0 auto}
 .corB{display:grid;place-items:center}
 .corB i{width:15px;height:15px;border-radius:50%;background:var(--sw,var(--brand));box-shadow:inset 0 0 0 1px rgba(0,0,0,.18);display:block}
-.corM{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:258px;background:var(--surface);
+.corM{position:absolute;right:0;top:calc(100% + 8px);z-index:50;width:258px;background:var(--glass-menu);-webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);
   border:1px solid var(--line-2);border-radius:13px;box-shadow:var(--shadow);padding:10px}
 .corM hr{border:0;border-top:1px solid var(--line);margin:9px 2px}
 .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
@@ -552,7 +554,8 @@ svg.ch text{font-family:var(--fb);font-size:10.5px;fill:var(--muted)}
 /* ===== folhas deslizantes (mobile) ===== */
 .sheetbg{position:fixed;inset:0;z-index:45;background:rgba(4,14,28,.52)}
 .sheetbg[hidden]{display:none}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:46;background:var(--surface);
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:46;background:var(--glass-menu);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%);
   border-radius:20px 20px 0 0;padding:12px 16px calc(20px + env(safe-area-inset-bottom,0px));
   box-shadow:0 -12px 44px rgba(0,0,0,.3);max-height:80vh;overflow-y:auto;display:none}
 .sheet .grab{width:38px;height:4px;border-radius:999px;background:var(--line-2);margin:0 auto 12px}
@@ -613,13 +616,14 @@ svg.ch text{font-family:var(--fb);font-size:10.5px;fill:var(--muted)}
   .row{padding:11px 2px;gap:11px}
   /* barra flutuante escura, no formato do app de referência */
   .botnav{left:14px;right:14px;bottom:calc(13px + env(safe-area-inset-bottom,0px));
-    background:#111317;border:0;border-radius:999px;padding:7px;gap:2px;height:auto;
-    box-shadow:0 12px 34px rgba(0,0,0,.3);overflow:visible}
+    background:var(--glass-nav);border:1px solid var(--glass-line);border-radius:999px;padding:7px;gap:2px;height:auto;
+    -webkit-backdrop-filter:blur(var(--blur)) saturate(180%);backdrop-filter:blur(var(--blur)) saturate(180%);
+    box-shadow:var(--glass-hi),0 16px 38px -10px rgba(3,20,16,.38);overflow:visible}
   .botnav button{flex:1 1 0;flex-direction:row;justify-content:center;gap:0;padding:0;
-    height:48px;border-radius:999px;color:rgba(255,255,255,.6)}
+    height:48px;border-radius:999px;color:var(--nav-ink);position:relative;z-index:1;background:transparent}
   .botnav button span{display:none}
   .botnav svg{width:21px;height:21px;stroke-width:1.9}
-  .botnav button[aria-current="page"]{flex:0 0 48px;background:#fff;color:#111317}
+  .botnav button[aria-current="page"]{background:transparent;color:var(--lima-ink)}
   .content{padding:12px 14px 112px}
 
   /* perfil, cor e "mais" abrem como folha, colados no rodapé */
@@ -866,7 +870,7 @@ body{margin:0}   /* sem a margem padrao do navegador: a barra vai de ponta a pon
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* ===== Cadastro inicial e backup ===== */
-.cadw{position:fixed;inset:0;z-index:90;background:var(--sidebar);
+.cadw{position:fixed;inset:0;z-index:90;background:var(--aurora),var(--bg);
   display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
 .cadc{width:100%;max-width:470px;background:var(--surface);border-radius:22px;
   padding:26px 24px 22px;box-shadow:0 24px 70px rgba(4,16,38,.4)}
@@ -903,6 +907,133 @@ body{margin:0}   /* sem a margem padrao do navegador: a barra vai de ponta a pon
   .cadw{padding:0}
   .cadc{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
 }
+
+/* ======================= Vidro (liquid glass) =======================
+   Fundo vivo em degradê + superfícies translúcidas com borda de luz.
+   Cartões: só translúcidos (o fundo já é um borrão, não precisa de blur e
+   o celular agradece). Barras, menus e folhas: vidro de verdade, com blur,
+   porque o conteúdo passa por baixo deles. */
+:root{
+  --blur:22px;
+  --glass:color-mix(in srgb,var(--surface) 64%,transparent);
+  --glass-bar:color-mix(in srgb,var(--surface) 56%,transparent);
+  --glass-nav:color-mix(in srgb,var(--surface) 52%,transparent);
+  --glass-menu:color-mix(in srgb,var(--surface) 84%,transparent);
+  --glass-ctl:color-mix(in srgb,var(--surface) 72%,transparent);
+  --glass-line:rgba(255,255,255,.72);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(255,255,255,.25);
+  --nav-ink:var(--ink-2);
+  --aurora:
+    radial-gradient(58% 46% at 6% 0%,color-mix(in srgb,var(--lima) 58%,transparent),transparent 72%),
+    radial-gradient(46% 42% at 100% 14%,color-mix(in srgb,var(--brand-lift) 26%,transparent),transparent 72%),
+    radial-gradient(64% 52% at 88% 100%,color-mix(in srgb,var(--brand) 20%,transparent),transparent 72%),
+    radial-gradient(42% 40% at 0% 82%,color-mix(in srgb,var(--lima) 34%,transparent),transparent 72%);
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --glass:color-mix(in srgb,var(--surface) 62%,transparent);
+  --glass-bar:color-mix(in srgb,var(--surface) 58%,transparent);
+  --glass-nav:color-mix(in srgb,var(--surface) 60%,transparent);
+  --glass-line:rgba(255,255,255,.09);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.11),inset 0 -1px 0 rgba(255,255,255,.03);
+  --nav-ink:color-mix(in srgb,var(--ink) 66%,transparent);
+  --aurora:
+    radial-gradient(58% 46% at 6% 0%,color-mix(in srgb,var(--lima) 17%,transparent),transparent 72%),
+    radial-gradient(46% 42% at 100% 14%,color-mix(in srgb,var(--brand-deep) 16%,transparent),transparent 72%),
+    radial-gradient(64% 52% at 88% 100%,rgba(16,120,96,.24),transparent 72%),
+    radial-gradient(42% 40% at 0% 82%,color-mix(in srgb,var(--lima) 10%,transparent),transparent 72%);
+}}
+:root[data-theme="dark"]{
+  --glass:color-mix(in srgb,var(--surface) 62%,transparent);
+  --glass-bar:color-mix(in srgb,var(--surface) 58%,transparent);
+  --glass-nav:color-mix(in srgb,var(--surface) 60%,transparent);
+  --glass-line:rgba(255,255,255,.09);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.11),inset 0 -1px 0 rgba(255,255,255,.03);
+  --nav-ink:color-mix(in srgb,var(--ink) 66%,transparent);
+  --aurora:
+    radial-gradient(58% 46% at 6% 0%,color-mix(in srgb,var(--lima) 17%,transparent),transparent 72%),
+    radial-gradient(46% 42% at 100% 14%,color-mix(in srgb,var(--brand-deep) 16%,transparent),transparent 72%),
+    radial-gradient(64% 52% at 88% 100%,rgba(16,120,96,.24),transparent 72%),
+    radial-gradient(42% 40% at 0% 82%,color-mix(in srgb,var(--lima) 10%,transparent),transparent 72%);
+}
+/* sem color-mix (navegador antigo) ou com "reduzir transparência": tudo sólido */
+@supports not (color:color-mix(in srgb,red,red)){
+  :root{--glass:var(--surface);--glass-bar:var(--surface);--glass-nav:var(--surface);--glass-menu:var(--surface);
+    --glass-ctl:var(--surface);--glass-line:var(--line);--aurora:linear-gradient(var(--bg),var(--bg))}
+}
+@media (prefers-reduced-transparency:reduce){
+  :root:root{--glass:var(--surface);--glass-bar:var(--surface);--glass-nav:var(--surface);--glass-menu:var(--surface);
+    --glass-ctl:var(--surface);--blur:0px}
+}
+
+/* o fundo vivo: fica atrás de tudo e deriva devagar */
+body{background:var(--bg)}
+body::before{content:"";position:fixed;inset:-12%;z-index:-1;pointer-events:none;background:var(--aurora)}
+@keyframes aurora{ from{transform:translate3d(0,0,0) scale(1)} to{transform:translate3d(3%,-2.5%,0) scale(1.07)} }
+
+/* controles do topo e do menu viram lentes pequenas */
+.ctrl .arw,.ctrl select,.ctrl .hoje,.perfilB,.pfbar .perfilB,.pfbar .corB,.seg3{
+  background:var(--glass-ctl);border-color:var(--glass-line);box-shadow:var(--glass-hi)}
+.navb[aria-current="page"]{background:var(--glass-ctl);box-shadow:var(--glass-hi),0 6px 16px -10px rgba(3,20,16,.35)}
+.navb:hover{background:color-mix(in srgb,var(--surface) 45%,transparent)}
+.sidefoot{border-top-color:var(--glass-line)}
+.perfilM,.corM{border-color:var(--glass-line);box-shadow:var(--glass-hi),0 18px 44px -12px rgba(3,20,16,.4)}
+.sheet{border-top:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 -14px 44px rgba(0,0,0,.28)}
+.sheetbg{background:rgba(3,14,11,.34);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.toast{background:color-mix(in srgb,var(--toast-bg) 80%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 32px rgba(0,0,0,.28)}
+.cadc{background:var(--glass-menu);border:1px solid var(--glass-line);box-shadow:var(--glass-hi),0 24px 60px -20px rgba(3,20,16,.35);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(170%);backdrop-filter:blur(var(--blur)) saturate(170%)}
+
+/* cartão de saldo: o lima ganha brilho de vidro por cima */
+.saldoC{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.22),
+  0 22px 44px -22px color-mix(in srgb,var(--lima) 85%,transparent),var(--shadow)}
+.saldoC::after{content:"";position:absolute;left:0;right:0;top:0;height:52%;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,0))}
+.pz.br{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.78);
+  -webkit-backdrop-filter:blur(12px) saturate(170%);backdrop-filter:blur(12px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 6px 16px -8px rgba(6,47,40,.3)}
+.pz.es{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 8px 18px -8px rgba(6,47,40,.45)}
+.saldoC .eyeTop{background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+/* atalhos redondos: lentes de vidro com um toque da cor da marca */
+.heroB .qa button i{background:color-mix(in srgb,var(--lima) 34%,rgba(255,255,255,.35));
+  border:1px solid rgba(255,255,255,.6);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 8px 18px -10px color-mix(in srgb,var(--lima) 90%,transparent)}
+
+/* a gota: a lente que marca a aba ativa e desliza entre os ícones */
+.botnav .gota{position:absolute;left:0;top:7px;width:48px;height:48px;border-radius:999px;z-index:0;pointer-events:none;
+  background:var(--lima);translate:var(--gx,0px) 0;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -3px 8px rgba(0,0,0,.08),
+    0 8px 18px -6px color-mix(in srgb,var(--lima) 80%,transparent)}
+@keyframes gotaEstica{ 0%{scale:1 1} 35%{scale:1.5 .84} 68%{scale:.94 1.05} 100%{scale:1 1} }
+
+/* odômetro do saldo: cada dígito é uma coluna de 0 a 9 que rola */
+.saldoC .num .oc{display:inline-block;height:1.08em;line-height:1.08em;vertical-align:bottom}
+.saldoC .num .od{overflow:hidden}
+.saldoC .num .odc{display:block;transform:translateY(calc(var(--d) * -1.08em))}
+.saldoC .num.rola .odc{transform:translateY(calc(var(--n) * -1.08em))}
+
+@media (prefers-reduced-motion:no-preference){
+  body::before{animation:aurora 38s ease-in-out infinite alternate}
+  .botnav .gota{transition:translate .56s cubic-bezier(.34,1.38,.5,1)}
+  .botnav .gota.vai{animation:gotaEstica .56s ease}
+  .saldoC .num.rola .odc{transition:transform 1s cubic-bezier(.2,.85,.25,1.04);transition-delay:calc(var(--w) * 38ms + var(--t0,0ms))}
+  /* toque com mola: o botão afunda um pouco e volta quicando */
+  button,.pz{transition:transform .34s cubic-bezier(.34,1.56,.64,1),background-color .2s,box-shadow .2s,color .2s,opacity .16s}
+  button:active:not(:disabled),.pz:active{transform:scale(.955)}
+  .botnav button:active:not(:disabled){transform:scale(.9)}
+}
+/* aparelho modesto (Android com pouca memória): sem deriva no fundo e blur mais leve */
+.leve{--blur:10px}
+.leve body::before{animation:none}
+
+.pfx{padding:8px 9px 4px}
+.pfx b{display:block;font-family:var(--fd);font-size:15px;margin-bottom:6px}
+.pfx p{margin:0 0 8px;font-size:12.5px;color:var(--ink-2);line-height:1.45}
+.pfxb{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.pfxb .pfsim{background:var(--vermelho);color:#fff;border-color:var(--vermelho)}
+.pfxb #pfNao{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
 </style>
 
 <div class="app">
@@ -1108,7 +1239,7 @@ var IC={
  orc:'<path d="M4 19a8 8 0 1116 0"/><path d="M12 19l4.6-5.4"/><path d="M4 19h16"/>',
  rel:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'};
 var NAV=[{id:'geral',t:'Visão geral',c:'Geral',g:1},{id:'lanc',t:'Lançamentos',c:'Lanç.',g:1},{id:'cal',t:'Calendário',c:'Calend.',g:1},{id:'cart',t:'Cartões',c:'Cartões',g:1},
-         {id:'plano',t:'Plano Traction',c:'Plano',g:2},
+         {id:'plano',t:'Planejamento Financeiro',c:'Plano',g:2},
          {id:'div',t:'Dívidas',c:'Dívidas',g:2},{id:'res',t:'Reserva e patrimônio',c:'Patrim.',g:2},{id:'dej',t:'Lista de desejos',c:'Desejos',g:2},
          {id:'rel',t:'Relatórios',c:'Relat.',g:3}];
 function ehMobile(){ return !!(window.matchMedia&&window.matchMedia('(max-width:860px)').matches) }
@@ -1131,7 +1262,31 @@ function pintaNav(){
   document.getElementById('maisNav').innerHTML=resto.map(function(n){
     return '<button data-ab="'+n.id+'"'+(ABA===n.id?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+IC[n.id]+'</svg><span>'+n.t+'</span></button>';
   }).join('');
+  pintaGota();
 }
+/* A gota segue a aba ativa. A barra é redesenhada a cada render, então a gota
+   nasce na posição anterior (GX) e desliza até a nova, esticando no caminho. */
+var GX=null;
+function pintaGota(){
+  var nav=document.getElementById('botnav'); if(!nav)return;
+  var velha=nav.querySelector('.gota'); if(velha)velha.remove();
+  if(!nav.offsetWidth){ GX=null; return }          /* barra escondida (computador) */
+  var a=nav.querySelector('button[aria-current="page"]');
+  var g=document.createElement('i'); g.className='gota'; g.setAttribute('aria-hidden','true');
+  nav.insertBefore(g,nav.firstChild);
+  if(!a){ g.style.opacity='0'; GX=null; return }
+  var x=a.offsetLeft+(a.offsetWidth-48)/2;
+  if(GX==null||semMov()||Math.abs(GX-x)<1){ g.style.setProperty('--gx',x+'px'); GX=x; return }
+  g.style.setProperty('--gx',GX+'px'); GX=x;
+  void g.offsetWidth;
+  g.classList.add('vai'); g.style.setProperty('--gx',x+'px');
+}
+window.addEventListener('resize',function(){ GX=null; pintaGota() });
+/* Android modesto: vidro mais leve e fundo parado */
+(function(){ try{
+  var pouco=(navigator.deviceMemory&&navigator.deviceMemory<=4)||(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4);
+  if(pouco&&/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('leve');
+}catch(e){} })();
 
 function save(p,b,msg){
   if(!DB){ toast('Sem conexão — não salvou'); return Promise.resolve(); }
@@ -1436,6 +1591,38 @@ function conta(el,chave,alvo,montar){
   }
   requestAnimationFrame(passo);
 }
+/* Odômetro: o saldo rola dígito a dígito do valor anterior até o novo. No fim
+   o texto volta a ser o normal, com a tipografia exata. */
+var ODO={};
+function odo(el,chave,alvo,montar){
+  var de=(NUMS[chave]==null?0:NUMS[chave]), ja=0, o=ODO[chave];
+  NUMS[chave]=alvo;
+  /* o painel redesenha enquanto os dados chegam: se a rolagem deste mesmo valor
+     ainda está no meio, ela recomeça do ponto onde estava, em vez de sumir */
+  if(o&&o.alvo===alvo&&(Date.now()-o.t0)<1300){ de=o.de; ja=Date.now()-o.t0 }
+  if(semMov()||OCULTO||Math.abs(alvo-de)<0.005){ el.innerHTML=montar(alvo); return }
+  if(!ja) ODO[chave]={de:de,alvo:alvo,t0:Date.now()};
+  var html=montar(alvo), dv=BRL.format(de).replace(/\D/g,''), dn=BRL.format(alvo).replace(/\D/g,'');
+  var col='', d; for(d=0;d<10;d++) col+=(d?'<br>':'')+d;
+  var out='', k=0, tot=dn.length, i, ch;
+  for(i=0;i<html.length;i++){
+    ch=html[i];
+    if(ch==='<'){ var f=html.indexOf('>',i); out+=html.slice(i,f+1); i=f; continue }
+    if(ch==='&'){ var e=html.indexOf(';',i); out+='<span class="oc">'+html.slice(i,e+1)+'</span>'; i=e; continue }
+    if(ch>='0'&&ch<='9'){
+      var r=tot-1-k, ve=dv.charAt(dv.length-1-r)||'0';
+      out+='<span class="oc od" style="--d:'+ve+';--n:'+ch+';--w:'+r+'"><span class="odc">'+col+'</span></span>'; k++; continue }
+    out+='<span class="oc">'+(ch===' '||ch==='\u00a0'?'&nbsp;':ch)+'</span>';
+  }
+  el.innerHTML=out;
+  el.style.setProperty('--t0',(-ja)+'ms');
+  el.setAttribute('aria-label',BRL.format(alvo));
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ el.classList.add('rola') }) });
+  setTimeout(function(){
+    if(NUMS[chave]!==alvo||!el.isConnected) return;
+    el.classList.remove('rola'); el.removeAttribute('aria-label'); el.innerHTML=montar(alvo);
+  },1600-ja);
+}
 /* barras marcadas com data-cresce partem de zero no primeiro quadro */
 function cresce(){
   if(semMov())return;
@@ -1466,14 +1653,14 @@ function render(){
   document.getElementById('perfilAv').textContent=iniciais(pa.nome);
   document.getElementById('perfilAv').style.background=grad({cor:pa.cor});
   document.getElementById('perfilNm').textContent=pa.nome;
-  document.getElementById('perfilSub').textContent=(PERFIL==='principal'?'Conta pessoal':'Perfil de cliente');
+  document.getElementById('perfilSub').textContent=(perfis.length<2?'Conta pessoal':(perfis[0].id===PERFIL?'Perfil principal':'Perfil'));
   view.innerHTML = ABA==='geral'?vGeral() : ABA==='lanc'?vLanc() : ABA==='cart'?vCart()
                  : ABA==='cal'?vCal() : ABA==='div'?vDiv() : ABA==='res'?(vRes()+vInv()) : ABA==='dej'?vDes() : ABA==='plano'?vPlano() : vRel();
   if(LOCAL&&ABA==='geral') view.insertAdjacentHTML('afterbegin',avisoLocal());
   var nova=marcaEntrada();
   if(nova) cresce();
   var elN=view.querySelector('.saldoC .num');
-  if(elN) conta(elN,'saldo',calc(MES).disponivel,mGr);
+  if(elN) odo(elN,'saldo',calc(MES).disponivel,mGr);
   var elD=view.querySelector('.vdbig .n');
   if(elD&&vdOn()){ var vp=vdPlano(MES);
     var alvo=Math.max(0,(MES===MES_HOJE?vp.falta[vp.hojeD]:vp.porDia));
@@ -1693,12 +1880,12 @@ function vGeral(){
   if(metas.length){
     var topM=metas.slice().sort(function(a,b){return planoMeta(a,MES).pct-planoMeta(b,MES).pct}).slice(0,3);
     var pedem=r2(metas.reduce(function(a,x){var g=planoMeta(x,MES); return a+(g.mesesPrazo>0?g.porMes:0)},0));
-    h+='<div class="grid"><div class="card c12"><h2>Plano Traction <em>'+metas.length+(metas.length===1?' meta':' metas')+'</em></h2>'
+    h+='<div class="grid"><div class="card c12"><h2>Planejamento financeiro <em>'+metas.length+(metas.length===1?' meta':' metas')+'</em></h2>'
      +'<p class="sub">'+(pedem>0
         ? 'As metas com prazo pedem <b>'+m(pedem)+'</b> por mês — você tem <b>'+m(c.disponivel)+'</b> de sobra.'
         : 'Nenhuma meta tem prazo ainda. No seu ritmo de '+m(ritmoReserva(MES))+'/mês, o sistema projeta a chegada.')+'</p>'
      +'<div class="kpis">'+topM.map(function(mt){return blocoMeta(mt,true)}).join('')+'</div>'
-     +'<button class="add" data-ab="plano" style="margin-top:10px">Abrir o Plano Traction ›</button></div></div>';
+     +'<button class="add" data-ab="plano" style="margin-top:10px">Abrir o planejamento ›</button></div></div>';
   }
 
   /* linha 3 — plano e lançamentos */
@@ -2516,7 +2703,7 @@ function vPlano(){
   var precisa=r2(lista.reduce(function(a,x){var g=planoMeta(x,MES); return a+(g.mesesPrazo>0?g.porMes:0)},0));
 
   var h=blocoPlanoAno();
-  h+='<div class="grid eq"><div class="card c12"><h2>Plano Traction <em>'+lbl(MES)+'</em></h2>'
+  h+='<div class="grid eq"><div class="card c12"><h2>Planejamento financeiro <em>'+lbl(MES)+'</em></h2>'
    +'<p class="sub">Onde você quer chegar, quanto falta e quanto precisa sair por mês. Tudo medido contra o que você de fato está guardando.</p>'
    +'<div class="kpis">'
    +kpi('Patrimônio hoje',m(nt.patr),'reserva + investimentos')
@@ -3073,7 +3260,7 @@ function pintaPerfis(){
      +'<span class="gro">'+esc(x.nome)+'</span>'+(x.id===PERFIL?'<span style="font-size:11px">✓</span>':'')+'</button>';
   }).join('')
   +'<hr><div class="np"><input id="pfNovo" placeholder="Nome do novo perfil" maxlength="40"><button class="btn" id="pfAdd">Criar</button></div>'
-  +(PERFIL!=='principal'?'<hr><button class="pi" id="pfDel" style="color:var(--vermelho)"><span class="gro">Apagar este perfil</span></button>':'')
+  +(perfis.length>1?'<hr><button class="pi" id="pfDel" style="color:var(--vermelho)"><span class="gro">Excluir o perfil '+esc(perfilAtivo().nome)+'</span></button>':'')
   +'<p style="font-size:11px;color:var(--muted);padding:6px 9px 2px;margin:0">Cada perfil guarda meses, cartões, dívidas, reserva e investimentos separados.</p>'
   +(SITE?('<hr><p class="pfmail">'+esc(EMAIL||'')+'</p>'
       +'<button class="pi" id="pfFb"><span class="gro">Enviar feedback</span></button>'
@@ -3096,10 +3283,26 @@ perfilM.addEventListener('click',function(e){
     savePerfis(); trocaPerfil(id); abrePerfis(false); toast('Perfil '+nm+' criado'); return;
   }
   if(e.target.closest('#pfDel')){
+    /* pede confirmação ali mesmo, no menu: excluir apaga os dados de vez.
+       O botão clicado some do menu, então o clique não pode chegar ao
+       document (lá ele pareceria um clique fora e fecharia o menu). */
+    e.stopPropagation();
     var atu=perfilAtivo();
-    perfis=perfis.filter(function(z){return z.id!==PERFIL});
-    savePerfis(); trocaPerfil('principal'); abrePerfis(false);
-    toast('Perfil '+atu.nome+' saiu da lista — os dados dele continuam guardados'); return;
+    perfilM.innerHTML='<div class="pfx"><b>Excluir o perfil '+esc(atu.nome)+'?</b>'
+      +'<p>Os meses, lançamentos, cartões, dívidas, metas e a reserva dele somem de todos os aparelhos. Não dá para desfazer.</p>'
+      +'<p>Se quiser guardar uma cópia, baixe um backup antes.</p>'
+      +'<div class="pfxb"><button class="btn" id="pfNao">Cancelar</button>'
+      +'<button class="btn pfsim" id="pfSim">Excluir de vez</button></div></div>';
+    return;
+  }
+  if(e.target.closest('#pfNao')){ e.stopPropagation(); pintaPerfis(); return; }
+  if(e.target.closest('#pfSim')){
+    var alvo=perfilAtivo(), resto=perfis.filter(function(z){return z.id!==alvo.id});
+    if(!resto.length){ abrePerfis(false); return; }
+    perfis=resto; savePerfis(); abrePerfis(false);
+    trocaPerfil(resto[0].id);              /* sai do perfil antes de apagar */
+    apagaPerfil(alvo.id).then(function(){ toast('Perfil '+alvo.nome+' excluído') });
+    return;
   }
 });
 function trocaPerfil(id){
@@ -3289,6 +3492,19 @@ function lePerfil(id){
       var d=r[4+i]; out[n]=(d&&d.exists&&(d.data()||{}).itens)||[] });
     return out;
   });
+}
+
+/* apaga de vez os dados de um perfil (não mexe na lista de perfis nem nos outros) */
+function apagaPerfil(id){
+  if(!DB) return Promise.resolve();
+  var px=prefixoDe(id), ps=[];
+  function tira(p){ ps.push(DB.doc(px+p).delete().catch(function(){})) }
+  ['dividas','cartoes','metas','desejos','investimentos'].forEach(function(n){ tira(n+'/lista') });
+  ['plano/anual','reserva/historico','config/app'].forEach(tira);
+  var cols=['meses','lancamentos'].map(function(n){
+    return DB.collection(px+n).get().then(function(s){
+      (s.docs||[]).forEach(function(d){ tira(n+'/'+d.id) }) }).catch(function(){}) });
+  return Promise.all(cols).then(function(){ return Promise.all(ps) });
 }
 
 /* grava um perfil inteiro no banco, a partir do formato do pacote */
@@ -3558,8 +3774,8 @@ function abreCadastro(){
 /* Pergunta ao armazenamento, nao ao estado em memoria: o painel ja criou o mes
    corrente localmente antes de conectar, entao meses[] nunca esta vazio aqui. */
 function checaCadastro(){
-  if(!DB)return;
-  Promise.all([ DB.doc(PX()+'config/app').get(), DB.collection(PX()+'meses').limit(1).get() ])
+  if(!DB)return Promise.resolve();
+  return Promise.all([ DB.doc(PX()+'config/app').get(), DB.collection(PX()+'meses').limit(1).get() ])
    .then(function(r){ if(!r[0].exists && r[1].empty) abreCadastro() })
    .catch(function(){});
 }
@@ -3831,11 +4047,11 @@ function abreEscolha(){
    +'<p class="cadp">Cada perfil guarda meses, cartões, dívidas, reserva e metas separados. '
    +'Dá para trocar depois pelo canto de baixo da barra lateral.</p>'
    +'<div class="pfgrid">'
-   + perfis.map(function(x){
+   + perfis.map(function(x,i){
        return '<button class="pfe" data-pe="'+esc(x.id)+'" aria-current="'+(x.id===PERFIL?'true':'false')+'">'
         +'<span class="av3" style="background:'+grad({cor:x.cor})+'" aria-hidden="true">'+esc(iniciais(x.nome))+'</span>'
         +'<span class="tx3"><span class="nm3">'+esc(x.nome)+'</span>'
-        +'<span class="sb3">'+(x.id==='principal'?'Conta pessoal':'Perfil de cliente')
+        +'<span class="sb3">'+(i===0?'Perfil principal':'Perfil')
         +(x.id===PERFIL?' · em uso':'')+'</span></span></button>';
      }).join('')
    +'</div>'
@@ -3872,16 +4088,21 @@ function talvezEscolher(){
 /* ===== Liga o painel na camada escolhida ===== */
 var desligaPf=null;
 function inicia(){
+  var checou=false;
   if(desligaPf){ try{desligaPf()}catch(e){} desligaPf=null }
   desligaPf=DB.doc(RAIZ+'perfis/lista').onSnapshot(function(s){
     if(s.exists&&(copia(s.data()).itens||[]).length) perfis=copia(s.data()).itens;
     if(!perfis.filter(function(z){return z.id===PERFIL}).length){
-      PERFIL='principal'; try{localStorage.setItem('pf-perfil','principal')}catch(e){} }
+      var pri=(perfis[0]&&perfis[0].id)||'principal';
+      PERFIL=pri; try{localStorage.setItem('pf-perfil',pri)}catch(e){}
+      conecta(); }
     render();
-    talvezEscolher();
-  },function(){});
+    /* só depois de saber qual perfil vale: um perfil excluído deixaria a
+       conta parecendo nova e abriria o cadastro à toa */
+    if(!checou){ checou=true; checaCadastro().then(talvezEscolher); }
+    else talvezEscolher();
+  },function(){ if(!checou){ checou=true; checaCadastro(); } });
   conecta();
-  checaCadastro();
 }
 function temLocal(){
   try{ localStorage.setItem('pf-t','1'); localStorage.removeItem('pf-t'); return true }catch(e){ return false }

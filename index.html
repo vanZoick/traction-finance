@@ -1278,6 +1278,9 @@ h1,h2,h3,.nm{font-family:var(--fd)}
   .hero2 .hchips{text-align:left}
   .hchip{background:rgba(20,14,12,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 }
+
+/* sem zoom ao tocar num campo no iPhone (abaixo de 16px o Safari amplia) */
+@media (max-width:860px){ input,select,textarea{font-size:16px !important} }
 </style>
 
 <div class="app">

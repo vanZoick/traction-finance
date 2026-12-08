@@ -1370,6 +1370,24 @@ button:active{transform:scale(.98)}
 .ctile .su{font-size:12px;opacity:.75}
 .ctile.pago .fat{color:inherit;opacity:.75}
 
+/* iPhone (iOS 26): o sistema desfoca sozinho a faixa logo abaixo do relógio,
+   em qualquer conteúdo que esteja ali. No app instalado, essa faixa passa a
+   ser só fundo liso e o título do mês desce para baixo dela, como nos apps
+   nativos com título grande. */
+@media (max-width:860px) and (display-mode:standalone){
+  .topbar,.topbar.enxuta{padding-top:calc(env(safe-area-inset-top,0px) + 52px)}
+}
+@media (max-width:860px){
+  @supports (-webkit-touch-callout:none){
+    .topbar,.topbar.enxuta{padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+  }
+}
+@media (max-width:860px) and (display-mode:standalone){
+  @supports (-webkit-touch-callout:none){
+    .topbar,.topbar.enxuta{padding-top:calc(env(safe-area-inset-top,0px) + 52px)}
+  }
+}
+
 /* sem zoom ao tocar num campo no iPhone (abaixo de 16px o Safari amplia) */
 @media (max-width:860px){ input,select,textarea{font-size:16px !important} }
 </style>

@@ -3,7 +3,7 @@
    quando há rede. Por isso a página vem da rede primeiro, com o que está
    guardado como rede de segurança. As fontes do Google, que não mudam,
    vêm do cache primeiro. O Firebase nunca passa por aqui. */
-var CACHE = 'traction-finance-v11';
+var CACHE = 'traction-finance-v12';
 var ESSENCIAIS = ['./', './manifest.webmanifest', './icone-192.png',
                   './icone-512.png', './icone-180.png',
                   './icone-maskable-512.png'];

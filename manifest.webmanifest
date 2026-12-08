@@ -9,8 +9,8 @@
   "id": "/traction-finance/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0A0B0D",
-  "theme_color": "#0A0B0D",
+  "background_color": "#141413",
+  "theme_color": "#141413",
   "categories": [
     "finance",
     "productivity"

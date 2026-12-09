@@ -1392,6 +1392,10 @@ button:active{transform:scale(.98)}
   }
 }
 
+/* tela de escolha de perfil e de cadastro: fundo sólido, nada da conta aparece por trás */
+.cadw{background:var(--bg) !important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.cadw .cadc{background:var(--surface);box-shadow:inset 0 0 0 1px var(--hl),0 16px 40px -16px rgba(0,0,0,.25)}
+
 /* sem zoom ao tocar num campo no iPhone (abaixo de 16px o Safari amplia) */
 @media (max-width:860px){ input,select,textarea{font-size:16px !important} }
 </style>

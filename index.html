@@ -1771,6 +1771,8 @@ function mesDoc(k){
 function rotulo(i,k){ return i.auto5du ? i.nome+' — '+MN[+k.split('-')[1]-1]+', 5º dia útil ('+diaUtil(k,5)+')' : i.nome }
 function realDe(i,pg){ if(i.real!=null&&i.real!=='')return +i.real; if(pg&&pg[i.id])return +i.valor||0; return null }
 
+function recAtiva(r,k){ return !!r && (!r.desde||diff(r.desde,k)>=0) && (!r.fim||diff(r.fim,k)<0) }
+function recDoMes(c,k){ return (c&&c.recorrentes||[]).filter(function(r){return recAtiva(r,k)}) }
 function ativa(d,k){ if(d.quitado)return false; var p=diff(d.inicio,k); return p>=0&&p<(+d.total||0) }
 function listaCartoes(){
   var mp={},out=[];
@@ -1783,7 +1785,7 @@ function fatura(c,k){
   var par=0, lista=[];
   dividas.forEach(function(d){ if((d.cartao||'Outros')!==c.nome||!ativa(d,k))return;
     par+=+d.valor||0; lista.push(d); });
-  var rec=(c.recorrentes||[]).reduce(function(a,r){return a+(+r.valor||0)},0);
+  var rec=recDoMes(c,k).reduce(function(a,r){return a+(+r.valor||0)},0);
   var base=r2(par+rec);
   var ov=(meses[k]&&meses[k].faturas&&meses[k].faturas[c.id])||{};
   return {c:c,parcelas:r2(par),recorrentes:r2(rec),base:base,
@@ -1841,7 +1843,7 @@ function categorias(k){
     if(f.real!=null){ add('Fatura '+f.c.nome,f.real); return; }
     if(f.ajustado){ add('Fatura '+f.c.nome,f.plan); return; }
     if(f.parcelas>0) add('Parcelas '+f.c.nome,f.parcelas);
-    (f.c.recorrentes||[]).forEach(function(r){ add(r.nome,+r.valor||0) });
+    recDoMes(f.c,k).forEach(function(r){ add(r.nome,+r.valor||0) });
   });
   lancs.forEach(function(l){ if((l.data||'').slice(0,7)===k&&l.tipo==='saida') add(l.cat||l.desc||'Outros',+l.valor||0) });
   return Object.keys(mp).map(function(n){return{nome:n,valor:mp[n]}}).sort(function(a,b){return b.valor-a.valor});
@@ -2221,7 +2223,7 @@ function insights(k){
   }
 
   var ass=0;
-  listaCartoes().forEach(function(cc){ (cc.recorrentes||[]).forEach(function(rr){ ass+=+rr.valor||0 }) });
+  listaCartoes().forEach(function(cc){ recDoMes(cc,k).forEach(function(rr){ ass+=+rr.valor||0 }) });
   if(ass>0&&c.entT>0)
     add(ass/c.entT*100>8?'at':'ok','Assinaturas somam <b>'+m(ass)+'/mês</b> — '+m(ass*12)+' por ano, '+n1(ass/c.entT*100)+'% da renda. Vale revisar o que você realmente usa.',{ab:'cart',t:'Ver as assinaturas'});
 
@@ -2489,24 +2491,34 @@ function vCart(){
 }
 
 function blocoCartao(f){
+  var recM=recDoMes(f.c,MES), recX=(f.c.recorrentes||[]).filter(function(r){return r.fim&&diff(r.fim,MES)>=0&&(!r.desde||diff(r.desde,r.fim)>0)});
   var ab=!!ABERTO[f.c.id], vv=(f.real!=null?f.real:f.plan), g=corDe(f.c);
   var h='<div class="cc"><button class="cch" data-ex="'+f.c.id+'" aria-expanded="'+(ab?'true':'false')+'">'
    +'<span class="bd" style="background:'+grad(f.c)+'">'+esc(f.c.nome.slice(0,2).toUpperCase())+'</span>'
    +'<span class="ti"><b>'+esc(f.c.nome)+'</b><span>'+(f.lista.length?f.lista.length+' parcela'+(f.lista.length===1?'':'s'):'sem parcelas')
-     +((f.c.recorrentes&&f.c.recorrentes.length)?' · '+f.c.recorrentes.length+' assinatura'+(f.c.recorrentes.length===1?'':'s'):'')
+     +(recM.length?' · '+recM.length+' assinatura'+(recM.length===1?'':'s'):'')
      +(f.c.arquivado?' · arquivado':(f.real!=null?' · pago':''))+'</span></span>'
    +'<span class="vv" style="color:'+(f.real!=null?'var(--verde)':(vv?'var(--vermelho)':'var(--muted)'))+'">'+m(vv)+'</span>'
    +'<span class="ar">'+(ab?'▾':'▸')+'</span></button>';
   if(!ab) return h+'</div>';
   h+='<div class="ccb">';
   h+='<div class="ccs">Assinaturas fixas</div>';
-  if(!(f.c.recorrentes||[]).length) h+='<div class="empty" style="padding:10px">Nenhuma assinatura neste cartão.</div>';
-  (f.c.recorrentes||[]).forEach(function(r){
-    h+='<div class="row"><div class="tx"><div class="n" data-rn="'+f.c.id+'|'+r.id+'" role="button" tabindex="0" title="Editar o nome" style="cursor:pointer">'+esc(r.nome)+'</div><div class="m">todo mês · toque no nome ou no valor para editar</div></div>'
+  if(!recM.length) h+='<div class="empty" style="padding:10px">Nenhuma assinatura neste cartão em '+lbl(MES)+'.</div>';
+  recM.forEach(function(r){
+    var meta=r.fim?'última cobrança em '+lbl(shift(r.fim,-1)):(r.desde&&r.desde===MES?'desde '+lbl(MES)+' · toque no nome ou no valor para editar':'todo mês · toque no nome ou no valor para editar');
+    h+='<div class="row"><div class="tx"><div class="n" data-rn="'+f.c.id+'|'+r.id+'" role="button" tabindex="0" title="Editar o nome" style="cursor:pointer">'+esc(r.nome)+'</div><div class="m">'+meta+'</div></div>'
      +'<span class="am s" data-re="'+f.c.id+'|'+r.id+'" role="button" tabindex="0" title="Editar valor">'+m(r.valor)+'</span>'
      +'<button class="x" data-rd="'+f.c.id+'|'+r.id+'" aria-label="Remover assinatura">×</button></div>';
   });
   h+='<button class="add" data-ra="'+f.c.id+'">+ adicionar assinatura</button>';
+  if(recX.length){
+    h+='<div class="ccs">Canceladas</div>';
+    recX.forEach(function(r){
+      h+='<div class="row"><div class="tx"><div class="n" style="color:var(--ink-2)">'+esc(r.nome)+'</div><div class="m">cancelada · última cobrança em '+lbl(shift(r.fim,-1))+'</div></div>'
+       +'<span class="am" style="color:var(--muted)">'+m(r.valor)+'</span>'
+       +'<button class="lk" data-rv="'+f.c.id+'|'+r.id+'" style="margin-left:8px">Reativar</button></div>';
+    });
+  }
   h+='<div class="ccs">Parcelas ativas em '+lbl(MES)+'</div>';
   if(!f.lista.length) h+='<div class="empty" style="padding:10px">Nenhuma parcela ativa neste mês.</div>';
   f.lista.slice().sort(function(a,b){return (+b.valor)-(+a.valor)}).forEach(function(d){
@@ -3343,7 +3355,7 @@ function wire(){
         var lt=document.getElementById('lT'); if(lt&&g.dataset.tp){lt.value=g.dataset.tp; var lv=document.getElementById('lV'); if(lv)lv.focus();} return; }
       var ex=ev.target.closest('[data-ex]');
       if(ex){ var cid=ex.dataset.ex; ABERTO[cid]=!ABERTO[cid]; render(); return; }
-      var t=ev.target.closest('[data-pg],[data-del],[data-ed],[data-dl],[data-dd],[data-dr],[data-pm],[data-qt],[data-fp],[data-fe],[data-de],[data-dn],[data-dq],[data-re],[data-rn],[data-rd],[data-ra],[data-fz],[data-cor],[data-arq],[data-pri],[data-ns],[data-in],[data-ia],[data-iv],[data-id2],[data-cd],[data-dc],[data-wn],[data-wv],[data-wq],[data-wx],[data-wc],[data-mn],[data-ma],[data-mp],[data-mg],[data-mx],[data-si],[data-dd],[data-insx],[data-insv],[data-vd]');
+      var t=ev.target.closest('[data-pg],[data-del],[data-ed],[data-dl],[data-dd],[data-dr],[data-pm],[data-qt],[data-fp],[data-fe],[data-de],[data-dn],[data-dq],[data-re],[data-rn],[data-rd],[data-rv],[data-ra],[data-fz],[data-cor],[data-arq],[data-pri],[data-ns],[data-in],[data-ia],[data-iv],[data-id2],[data-cd],[data-dc],[data-wn],[data-wv],[data-wq],[data-wx],[data-wc],[data-mn],[data-ma],[data-mp],[data-mg],[data-mx],[data-si],[data-dd],[data-insx],[data-insv],[data-vd]');
       if(!t||t.disabled)return;
       var d=mesDoc(MES), x, par, c;
       if(t.dataset.vd){ var lig=(t.dataset.vd==='on');
@@ -3390,11 +3402,20 @@ function wire(){
         var rr=(c.recorrentes||[]).filter(function(z){return z.id===par[1]})[0]; if(!rr)return;
         editaNum(t,rr.valor,function(v){ antes('valor da assinatura','cart'); rr.valor=v; saveCart('Assinatura atualizada') }); }
       else if(t.dataset.rd){ par=t.dataset.rd.split('|'); c=achaCart(par[0]); if(!c)return;
-        antes('remoção da assinatura','cart');
-        c.recorrentes=(c.recorrentes||[]).filter(function(z){return z.id!==par[1]}); saveCart('Assinatura removida'); render(); }
+        var rx=(c.recorrentes||[]).filter(function(z){return z.id===par[1]})[0]; if(!rx)return;
+        /* cancela a partir do mês aberto; se a fatura desse mês já foi paga, ele fica e o corte vale do mês seguinte */
+        var fpg=fatura(c,MES).real!=null, corte=fpg?shift(MES,1):MES;
+        antes('cancelamento de '+(rx.nome||'assinatura'),'cart');
+        if(rx.desde&&diff(rx.desde,corte)<=0){
+          c.recorrentes=(c.recorrentes||[]).filter(function(z){return z.id!==par[1]}); saveCart('Assinatura removida'); }
+        else { rx.fim=corte; saveCart('Cancelada a partir de '+lbl(corte)+' — os meses anteriores ficam'); }
+        render(); }
+      else if(t.dataset.rv){ par=t.dataset.rv.split('|'); c=achaCart(par[0]); if(!c)return;
+        var rv=(c.recorrentes||[]).filter(function(z){return z.id===par[1]})[0]; if(!rv)return;
+        antes('reativação de '+(rv.nome||'assinatura'),'cart'); delete rv.fim; saveCart('Assinatura reativada'); render(); }
       else if(t.dataset.ra){ c=achaCart(t.dataset.ra); if(!c)return;
         antes('nova assinatura','cart');
-        c.recorrentes=c.recorrentes||[]; c.recorrentes.push({id:uid(),nome:'Nova assinatura',valor:0});
+        c.recorrentes=c.recorrentes||[]; c.recorrentes.push({id:uid(),nome:'Nova assinatura',valor:0,desde:MES});
         saveCart('Criada — toque no nome e no valor para editar'); render(); }
       else if(t.dataset.ns){ var cid2=t.dataset.ns; c=achaCart(cid2); if(!c)return;
         var eN=document.querySelector('[data-nn="'+cid2+'"]'), eV=document.querySelector('[data-nv="'+cid2+'"]'), eQ=document.querySelector('[data-nq="'+cid2+'"]');

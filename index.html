@@ -1194,7 +1194,28 @@ button:active{transform:scale(.98)}
 .rnd small{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
 .rnd b{font-size:24px;font-weight:500;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .rnd .sw2{display:inline-block;width:12px;height:2px;border-radius:1px;vertical-align:middle;margin-right:6px;background:var(--muted)}
-.rnd .sw2.a{background:var(--lima)} .rnd .sw2.r{background:var(--ink)} .rnd .sw2.o{background:none;border-top:2px dotted var(--muted);height:0}
+.rnd .sw2{width:10px;height:10px;border-radius:3px}
+.rnd .sw2.a{background:var(--lima)} .rnd .sw2.r{background:var(--ink)} .rnd .sw2.o{background:var(--surface-3);box-shadow:inset 0 0 0 1px var(--line-2)}
+/* barras de "para onde foi a renda" */
+.rbars{display:flex;flex-direction:column;gap:12px;margin:12px 0 24px}
+.rb2{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px}
+.rb2 .rm{font-size:13px;color:var(--muted)}
+.rb2.on .rm{color:var(--ink);font-weight:500}
+.rt{position:relative}
+.rs{display:flex;height:36px;border-radius:8px;overflow:hidden;background:var(--surface-2)}
+.rb2:not(.on) .rs{height:24px;opacity:.5}
+.rs i{display:flex;align-items:center;min-width:0;height:100%}
+.rs i + i{box-shadow:inset 2px 0 0 var(--surface)}
+.rs i.s{background:var(--lima);color:#fff}
+.rs i.r{background:var(--ink);color:var(--surface)}
+.rs i.o{background:var(--surface-3);color:var(--ink-2)}
+.rs em{font-style:normal;font-family:var(--fm);font-size:12px;padding:0 10px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rb2:not(.on) .rs em{font-size:11px}
+.rt .mk{position:absolute;top:-5px;bottom:-5px;width:2px;margin-left:-1px;background:var(--ink);border-radius:1px}
+.rt.vazio{font-size:13px;color:var(--muted)}
+.rv{font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:84px;text-align:right}
+.rnota{font-size:12px;color:var(--muted);margin:2px 0 0 48px}
+@media (max-width:600px){ .rb2{grid-template-columns:28px minmax(0,1fr);gap:10px} .rv{display:none} .rnota{margin-left:38px} }
 .dl{font-size:12px;color:var(--muted);font-family:var(--fm);font-variant-numeric:tabular-nums}
 .dl.bom{color:var(--verde)} .dl.ruim{color:var(--vermelho)}
 .chr{width:100%;display:block;overflow:visible}
@@ -1772,6 +1793,11 @@ function rotulo(i,k){ return i.auto5du ? i.nome+' — '+MN[+k.split('-')[1]-1]+'
 function realDe(i,pg){ if(i.real!=null&&i.real!=='')return +i.real; if(pg&&pg[i.id])return +i.valor||0; return null }
 
 function recAtiva(r,k){ return !!r && (!r.desde||diff(r.desde,k)>=0) && (!r.fim||diff(r.fim,k)<0) }
+/* valor da assinatura no mês k: hist guarda cada reajuste com o mês em que passou a valer */
+function valorRec(r,k){ if(!r)return 0; if(!r.hist||!r.hist.length)return +r.valor||0;
+  var v=+r.hist[0].valor||0; r.hist.forEach(function(e){ if(diff(e.desde,k)>=0)v=+e.valor||0 }); return v }
+function reajusteRec(r,k){ if(!r||!r.hist)return null; var i=-1;
+  r.hist.forEach(function(e,j){ if(e.desde===k)i=j }); return i>0?+r.hist[i-1].valor||0:null }
 function recDoMes(c,k){ return (c&&c.recorrentes||[]).filter(function(r){return recAtiva(r,k)}) }
 function ativa(d,k){ if(d.quitado)return false; var p=diff(d.inicio,k); return p>=0&&p<(+d.total||0) }
 function listaCartoes(){
@@ -1785,7 +1811,7 @@ function fatura(c,k){
   var par=0, lista=[];
   dividas.forEach(function(d){ if((d.cartao||'Outros')!==c.nome||!ativa(d,k))return;
     par+=+d.valor||0; lista.push(d); });
-  var rec=recDoMes(c,k).reduce(function(a,r){return a+(+r.valor||0)},0);
+  var rec=recDoMes(c,k).reduce(function(a,r){return a+valorRec(r,k)},0);
   var base=r2(par+rec);
   var ov=(meses[k]&&meses[k].faturas&&meses[k].faturas[c.id])||{};
   return {c:c,parcelas:r2(par),recorrentes:r2(rec),base:base,
@@ -1843,7 +1869,7 @@ function categorias(k){
     if(f.real!=null){ add('Fatura '+f.c.nome,f.real); return; }
     if(f.ajustado){ add('Fatura '+f.c.nome,f.plan); return; }
     if(f.parcelas>0) add('Parcelas '+f.c.nome,f.parcelas);
-    recDoMes(f.c,k).forEach(function(r){ add(r.nome,+r.valor||0) });
+    recDoMes(f.c,k).forEach(function(r){ add(r.nome,valorRec(r,k)) });
   });
   lancs.forEach(function(l){ if((l.data||'').slice(0,7)===k&&l.tipo==='saida') add(l.cat||l.desc||'Outros',+l.valor||0) });
   return Object.keys(mp).map(function(n){return{nome:n,valor:mp[n]}}).sort(function(a,b){return b.valor-a.valor});
@@ -2223,7 +2249,7 @@ function insights(k){
   }
 
   var ass=0;
-  listaCartoes().forEach(function(cc){ recDoMes(cc,k).forEach(function(rr){ ass+=+rr.valor||0 }) });
+  listaCartoes().forEach(function(cc){ recDoMes(cc,k).forEach(function(rr){ ass+=valorRec(rr,k) }) });
   if(ass>0&&c.entT>0)
     add(ass/c.entT*100>8?'at':'ok','Assinaturas somam <b>'+m(ass)+'/mês</b> — '+m(ass*12)+' por ano, '+n1(ass/c.entT*100)+'% da renda. Vale revisar o que você realmente usa.',{ab:'cart',t:'Ver as assinaturas'});
 
@@ -2294,48 +2320,43 @@ function vGeral(){
 
 /* ===== Início: peças ===== */
 function pctDe(a,b){ return b>0?a/b*100:null }
-/* "para onde foi a renda": quanto saiu, quanto foi para a reserva e quanto sobrou,
-   em % das entradas, contra o mês anterior — como a margem de uma empresa */
+/* "para onde foi a renda": de cada R$ 100 que entraram, quanto saiu, quanto foi para a reserva
+   e quanto sobrou — o mês aberto e o anterior, em barras lado a lado */
+function rendaDe(k){ var c=calc(k), e=c.entT;
+  return {k:k,e:e,s:pctDe(c.saiT,e),r:pctDe(c.resT,e),o:pctDe(e-c.saiT-c.resT,e),vs:c.saiT,vr:c.resT,vo:r2(e-c.saiT-c.resT)} }
 function blocoRenda(){
-  var c=calc(MES), ant=shift(MES,-1), ca=(meses[ant]&&ant>=MES_MIN)?calc(ant):null, nmA=MN[+ant.split('-')[1]-1].slice(0,3).toLowerCase();
+  var ant=shift(MES,-1), A=rendaDe(MES), B=(meses[ant]&&ant>=MES_MIN)?rendaDe(ant):null;
+  var nmA=MN[+ant.split('-')[1]-1].slice(0,3).toLowerCase();
   function dl(p,a,menosEhBom){
     if(p==null||a==null) return '<span class="dl">sem mês anterior</span>';
     var d=p-a, ab=Math.abs(d); if(ab<0.05) return '<span class="dl">igual a '+nmA+'</span>';
     var bom=(d<0)===menosEhBom;
     return '<span class="dl '+(bom?'bom':'ruim')+'">'+(d>0?'+':'−')+n1(ab)+' p.p.<span class="so-desk"> vs '+nmA+'</span></span>' }
-  var pS=pctDe(c.saiT,c.entT), pR=pctDe(c.resT,c.entT), pO=pctDe(c.disponivel,c.entT);
-  var aS=ca?pctDe(ca.saiT,ca.entT):null, aR=ca?pctDe(ca.resT,ca.entT):null, aO=ca?pctDe(ca.disponivel,ca.entT):null;
-  function f(p){ return OCULTO?'••':(p==null?'—':n1(p)+'%') }
-  return '<h2>Para onde foi a renda<em>'+(ca?'comparado com '+MN[+ant.split('-')[1]-1].toLowerCase():lbl(MES))+'</em></h2>'
+  function pc(p){ return OCULTO?'••':(p==null?'—':n1(Math.abs(p))+'%') }
+  /* escala comum: 100% = tudo que entrou; se saiu mais do que entrou, a barra passa da marca */
+  var passou=false;
+  function barra(x,atual){
+    /* cada barra é o mês inteiro; se saiu mais do que entrou, a marca mostra onde a renda acabou */
+    var esc2=Math.max(100,(x.s||0)+(x.r||0)); if(esc2>100)passou=true;
+    function w(v){ return Math.max(0,v)/esc2*100 }
+    var nm=MN[+x.k.split('-')[1]-1];
+    if(!(x.e>0)) return '<div class="rb2'+(atual?' on':'')+'"><span class="rm">'+nm.slice(0,3)+'</span><div class="rt vazio">sem entradas lançadas</div></div>';
+    var seg='', so=Math.max(0,x.o);
+    function sg(cls,v,lbl2){ if(!(v>0))return ''; var ww=w(v);
+      return '<i class="'+cls+'" style="width:'+ww.toFixed(2)+'%">'+(ww>=9&&!OCULTO?'<em>'+lbl2+'</em>':'')+'</i>' }
+    seg=sg('s',x.s,n1(x.s)+'%')+sg('r',x.r,n1(x.r)+'%')+sg('o',so,n1(so)+'%');
+    var marca=esc2>100?'<b class="mk" style="left:'+(100/esc2*100).toFixed(2)+'%"></b>':'';
+    return '<div class="rb2'+(atual?' on':'')+'"><span class="rm">'+nm.slice(0,3)+'</span><div class="rt"><div class="rs">'+seg+'</div>'+marca+'</div>'
+      +'<span class="rv">'+(OCULTO?'':'entrou '+m(x.e))+'</span></div>' }
+  var falta=A.o!=null&&A.o<0;
+  var h='<h2>Para onde foi a renda<em>'+(B?'de cada R$ 100 que entraram':lbl(MES))+'</em></h2>'
+   +'<div class="rbars">'+barra(A,true)+(B?barra(B,false):'')
+   +(passou?'<p class="rnota">A marca na barra é tudo o que entrou. O que passa dela saiu do saldo que vinha do mês anterior.</p>':'')+'</div>'
    +'<div class="rnd">'
-   +'<div><small><span class="sw2 a"></span><span class="so-desk">Saiu do que entrou</span><span class="so-fone">Saiu</span></small><b>'+f(pS)+'</b>'+dl(pS,aS,true)+'</div>'
-   +'<div><small><span class="sw2 r"></span><span class="so-desk">Foi para a reserva</span><span class="so-fone">Reserva</span></small><b>'+f(pR)+'</b>'+dl(pR,aR,false)+'</div>'
-   +'<div><small><span class="sw2 o"></span>Sobrou</small><b>'+f(pO)+'</b>'+dl(pO,aO,false)+'</div></div>'
-   +'<div class="so-desk">'+chRenda(720,250)+'</div><div class="so-fone">'+chRenda(340,170)+'</div>';
-}
-function chRenda(W,H){
-  var ks=Object.keys(meses).filter(function(k){return k>=MES_MIN&&k<=MES}).sort();
-  if(ks.indexOf(MES)<0) ks.push(MES);
-  ks=ks.slice(-6);
-  var P=ks.map(function(k){ var c=calc(k); return {k:k,s:pctDe(c.saiT,c.entT),r:pctDe(c.resT,c.entT),o:pctDe(c.disponivel,c.entT)} });
-  var mx=100; P.forEach(function(p){ if(p.s!=null&&p.s>mx)mx=p.s; if(p.o!=null&&p.o>mx)mx=p.o });
-  mx=Math.min(250,Math.ceil((mx+10)/25)*25);
-  var mn=0; P.forEach(function(p){ if(p.o!=null&&p.o<mn)mn=p.o }); mn=Math.max(-100,Math.floor(mn/25)*25);
-  var L=8, R=W>500?64:44, T=16, B=28, n=P.length;
-  function x(i){ return n<2?(L+(W-L-R)/2):L+i*(W-L-R)/(n-1) }
-  function y(v){ return T+(1-(v-mn)/(mx-mn))*(H-T-B) }
-  var g='';
-  [mn,0,50,100].filter(function(v,i,a){return v>=mn&&v<=mx&&a.indexOf(v)===i}).forEach(function(v){
-    g+='<line x1="'+L+'" x2="'+(W-R+8)+'" y1="'+y(v).toFixed(1)+'" y2="'+y(v).toFixed(1)+'" stroke="var(--hl)"'+(v===100?' stroke-dasharray="2 4" stroke="var(--hl2)"':'')+'/>'
-      +'<text x="'+(W-R+14)+'" y="'+(y(v)+4).toFixed(1)+'">'+v+'%</text>' });
-  function linha(key,cor,larg,traco){
-    var d='', pts='';
-    P.forEach(function(p,i){ if(p[key]==null||OCULTO)return; d+=(d?' L':'M')+x(i).toFixed(1)+','+y(p[key]).toFixed(1);
-      var ult=(i===n-1); pts+='<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p[key]).toFixed(1)+'" r="'+(ult?4:2.5)+'" fill="'+(ult?cor:'var(--surface)')+'" stroke="'+cor+'" stroke-width="1.5"/>' });
-    return '<path d="'+d+'" fill="none" stroke="'+cor+'" stroke-width="'+larg+'" stroke-linejoin="round" stroke-linecap="round"'+(traco?' stroke-dasharray="2 4"':'')+'/>'+pts }
-  var lb=P.map(function(p,i){ var on=p.k===MES; return '<text class="mx'+(on?' on':'')+'" x="'+x(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle">'+MS[+p.k.split('-')[1]-1]+'</text>' }).join('');
-  return '<svg class="chr" viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Saídas, reserva e sobra em % das entradas, mês a mês">'
-   +g+linha('o','var(--muted)',1.5,true)+linha('r','var(--ink)',1.5,false)+linha('s','var(--lima)',2,false)+lb+'</svg>';
+   +'<div><small><span class="sw2 a"></span>Saiu</small><b>'+pc(A.s)+'</b>'+dl(A.s,B&&B.s,true)+'</div>'
+   +'<div><small><span class="sw2 r"></span>Reserva</small><b>'+pc(A.r)+'</b>'+dl(A.r,B&&B.r,false)+'</div>'
+   +'<div><small><span class="sw2 o"></span>'+(falta?'Faltou':'Sobrou')+'</small><b'+(falta?' style="color:var(--vermelho)"':'')+'>'+pc(A.o)+'</b>'+dl(A.o,B&&B.o,false)+'</div></div>';
+  return h;
 }
 function icMov(t,org){
   var p= org==='fatura'?'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'
@@ -2505,9 +2526,10 @@ function blocoCartao(f){
   h+='<div class="ccs">Assinaturas fixas</div>';
   if(!recM.length) h+='<div class="empty" style="padding:10px">Nenhuma assinatura neste cartão em '+lbl(MES)+'.</div>';
   recM.forEach(function(r){
-    var meta=r.fim?'última cobrança em '+lbl(shift(r.fim,-1)):(r.desde&&r.desde===MES?'desde '+lbl(MES)+' · toque no nome ou no valor para editar':'todo mês · toque no nome ou no valor para editar');
+    var ra=reajusteRec(r,MES);
+    var meta=ra!=null?'novo valor desde '+lbl(MES)+' · antes '+m(ra):r.fim?'última cobrança em '+lbl(shift(r.fim,-1)):(r.desde&&r.desde===MES?'desde '+lbl(MES)+' · toque no nome ou no valor para editar':'todo mês · toque no nome ou no valor para editar');
     h+='<div class="row"><div class="tx"><div class="n" data-rn="'+f.c.id+'|'+r.id+'" role="button" tabindex="0" title="Editar o nome" style="cursor:pointer">'+esc(r.nome)+'</div><div class="m">'+meta+'</div></div>'
-     +'<span class="am s" data-re="'+f.c.id+'|'+r.id+'" role="button" tabindex="0" title="Editar valor">'+m(r.valor)+'</span>'
+     +'<span class="am s" data-re="'+f.c.id+'|'+r.id+'" role="button" tabindex="0" title="Editar valor">'+m(valorRec(r,MES))+'</span>'
      +'<button class="x" data-rd="'+f.c.id+'|'+r.id+'" aria-label="Remover assinatura">×</button></div>';
   });
   h+='<button class="add" data-ra="'+f.c.id+'">+ adicionar assinatura</button>';
@@ -2515,7 +2537,7 @@ function blocoCartao(f){
     h+='<div class="ccs">Canceladas</div>';
     recX.forEach(function(r){
       h+='<div class="row"><div class="tx"><div class="n" style="color:var(--ink-2)">'+esc(r.nome)+'</div><div class="m">cancelada · última cobrança em '+lbl(shift(r.fim,-1))+'</div></div>'
-       +'<span class="am" style="color:var(--muted)">'+m(r.valor)+'</span>'
+       +'<span class="am" style="color:var(--muted)">'+m(valorRec(r,shift(r.fim,-1)))+'</span>'
        +'<button class="lk" data-rv="'+f.c.id+'|'+r.id+'" style="margin-left:8px">Reativar</button></div>';
     });
   }
@@ -3400,7 +3422,17 @@ function wire(){
         editaNum(t,x.valor,function(v){ antes('valor da parcela','div'); x.valor=v; saveDiv('Parcela atualizada') }); }
       else if(t.dataset.re){ par=t.dataset.re.split('|'); c=achaCart(par[0]); if(!c)return;
         var rr=(c.recorrentes||[]).filter(function(z){return z.id===par[1]})[0]; if(!rr)return;
-        editaNum(t,rr.valor,function(v){ antes('valor da assinatura','cart'); rr.valor=v; saveCart('Assinatura atualizada') }); }
+        editaNum(t,valorRec(rr,MES),function(v){
+          /* reajuste vale do mês aberto em diante; se a fatura dele já foi paga, do mês seguinte */
+          var corte=fatura(c,MES).real!=null?shift(MES,1):MES;
+          antes('valor da assinatura','cart');
+          if(!rr.hist&&(!rr.desde||diff(rr.desde,corte)>0)) rr.hist=[{desde:rr.desde||'2000-01',valor:+rr.valor||0}];
+          if(rr.hist){ rr.hist=rr.hist.filter(function(e){return e.desde!==corte}); rr.hist.push({desde:corte,valor:v});
+            rr.hist.sort(function(a,b){return a.desde<b.desde?-1:1});
+            if(rr.hist.length>1&&rr.hist[0].desde>=corte) rr.hist=rr.hist.slice(rr.hist.length-1);
+            rr.valor=+rr.hist[rr.hist.length-1].valor||0;
+            saveCart(rr.hist.length>1?'Novo valor a partir de '+lbl(corte)+' — os meses anteriores ficam':'Assinatura atualizada'); }
+          else { rr.valor=v; saveCart('Assinatura atualizada'); } }); }
       else if(t.dataset.rd){ par=t.dataset.rd.split('|'); c=achaCart(par[0]); if(!c)return;
         var rx=(c.recorrentes||[]).filter(function(z){return z.id===par[1]})[0]; if(!rx)return;
         /* cancela a partir do mês aberto; se a fatura desse mês já foi paga, ele fica e o corte vale do mês seguinte */
